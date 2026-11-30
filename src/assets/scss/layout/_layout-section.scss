@@ -1,3 +1,5 @@
+@use '../foundation/import' as *;
+
 // ==================================================
 // ■ レイアウトを調整するscss
 // class="設定したいmodifierつきクラス"を渡すことで、
@@ -41,24 +43,18 @@
     padding-inline: 0;
 }
 
-//ヒーロー用
-.l-section--hero {
-    padding: 0;
-}
-
-
 // ------------------------------
 // ◆ コンパクトレイアウト
 // ------------------------------
 
 //少し狭め
 .l-section--compact {
-    padding-block: fluid(40, 64);
+    padding-block: fluid(40px, 64px);
 }
 
 //やや狭め
 .l-section--narrow {
-    padding-block: fluid(48, 80);
+    padding-block: fluid(48px, 80px);
 }
 
 

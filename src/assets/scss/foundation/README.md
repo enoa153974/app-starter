@@ -46,7 +46,7 @@ settings から上書き可能にする。
 
 ---
 
-## _settings.scss
+## _setting.scss
 
 案件ごとの差分を定義する場所。
 
@@ -99,14 +99,14 @@ mixinは `settings` を参照する。
 
 ---
 
-## _functions.scss
+## _function.scss
 
 fluidなどの共通計算ロジックを定義。
 
 例：
 
 
-@function fluid($min, $max) { ... }
+@function fluid($min, $max, $min-vw, $max-vw) { ... }
 
 
 fluidレンジは settings に依存する。

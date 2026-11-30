@@ -3,11 +3,12 @@
 // --------------------------------------------------
 // 各sassファイル冒頭で以下を読み込む
 //
-//@use '@/assets/styles/foundation/import' as *;
+//@use '@/assets/scss/foundation/import' as *;
 //
 // これにより、以下のmixin/functionを使用可能。
 // ==================================================
 
+@use 'sass:map';
 @use './setting' as *;
 
 /* ==================================================
@@ -29,7 +30,7 @@ $breakpoint : $breakpoint-list に定義されたキー名
 $breakpoint-list に存在しないキーは警告が出る。
 ================================================== */
 @mixin media-query($breakpoint) {
-    $size: map-get($breakpoint-list, $breakpoint);
+    $size: map.get($breakpoint-list, $breakpoint);
 
     @if $size {
         @media screen and (max-width: #{$size}px) {
@@ -131,7 +132,11 @@ $inline : true で inline-flex
 @include flex-center(null, true);
 ================================================== */
 @mixin flex-center($gap: null, $inline: false) {
-    display: if($inline, inline-flex, flex);
+    @if $inline {
+        display: inline-flex;
+    } @else {
+        display: flex;
+    }
     justify-content: center;
     align-items: center;
 
@@ -155,7 +160,11 @@ $inline : true で inline-flex
 @include flex-between(16px);
 ================================================== */
 @mixin flex-between($gap: null, $inline: false) {
-    display: if($inline, inline-flex, flex);
+    @if $inline {
+        display: inline-flex;
+    } @else {
+        display: flex;
+    }
     justify-content: space-between;
     align-items: center;
 

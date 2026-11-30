@@ -2,8 +2,8 @@
 
 {{> section
 sectionClass="sectionClass--〇〇"
-id="service"
-data="service"
+id="records"
+data="records"
 eyebrow="service"
 title="サービス"
 lead="私たちのサービス一覧"
@@ -16,10 +16,9 @@ body="
 でindex.htmlから呼び出して使う
 
 --}}
-<section
-    {{#if id}}id="{{id}}"
-    {{#if data}}data-section="{{data}}"{{/if}}
-    {{/if}} class="l-section {{#if sectionClass}}{{sectionClass}}{{/if}}">
+<section class="l-section {{#if sectionClass}}{{sectionClass}}{{/if}}"
+    {{#if id}} id="{{id}}"{{/if}}
+    {{#if data}} data-section="{{data}}"{{/if}}>
 
     <div class="l-container {{#if containerClass}}{{containerClass}}{{/if}}">
         <div class="c-section {{#if innerClass}}{{innerClass}}{{/if}}">

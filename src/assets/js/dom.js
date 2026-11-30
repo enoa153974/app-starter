@@ -61,10 +61,15 @@ export function qsa(selector, parent = document) {
  * classをON/OFF切替
  * @param {Element} element 対象要素
  * @param {string} className クラス名
+ * @param {boolean} [force] 省略時は反転
  * @returns {void}
  */
 export function toggleClass(element, className, force) {
     if (!element) return;
+    if (force === undefined) {
+        element.classList.toggle(className);
+        return;
+    }
     element.classList.toggle(className, force);
 }
 

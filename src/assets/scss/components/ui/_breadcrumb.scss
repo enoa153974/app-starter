@@ -8,7 +8,7 @@ Breadcrumb
 現在のページ階層を表示するナビゲーション。
 
 例
-TOP ＞ サービス ＞ LP制作
+TOP ＞ 一覧 ＞ LP制作
 
 ■設計方針
 --------------------------------------------------
@@ -17,9 +17,9 @@ TOP ＞ サービス ＞ LP制作
 ・HTMLは各ページに直接記述する
 ・パンくずは URLと揃える。
 例）
-/service/web/
+/records/edit/
 なら
-TOP > サービス > Web制作
+TOP > 一覧 > 詳細／編集
 
 
 ■アクセシビリティ
@@ -39,7 +39,7 @@ nav に aria-label="Breadcrumb" を付与
         </li>
 
         <li class="breadcrumb__item">
-        <a href="/service" class="breadcrumb__link">サービス</a>
+        <a href="../" class="breadcrumb__link">一覧</a>
         </li>
 
         <li class="breadcrumb__item">

@@ -1,13 +1,19 @@
-@use './_setting.scss' as v;
+@use './setting' as v;
 @use "sass:math";
 
-@function fluid($min, $max, $min-vw: 768, $max-vw: 1440) {
-    $min-num: math.div($min, 1rem);
-    $max-num: math.div($max, 1rem);
-    $slope: math.div(($max-num - $min-num), ($max-vw - $min-vw));
-    $intercept: $min-num - ($slope * $min-vw);
+// rem の補間係数はブラウザーの標準ルート文字サイズ（16px）で計算する。
+@function fluid($min, $max, $min-vw: v.$fluid-min-width, $max-vw: v.$fluid-max-width) {
+    @if $max-vw <= $min-vw {
+        @error 'fluid() の最大ビューポート幅は最小幅より大きくしてください。';
+    }
 
-    @return clamp(#{$min},
-        calc(#{$intercept}rem + #{$slope * 100}vw),
-        #{$max});
+    $slope: math.div($max - $min, $max-vw - $min-vw);
+    $intercept: $min - $slope * $min-vw;
+    $vw-factor: math.div($slope * 100, 1px);
+
+    @if math.unit($slope) == 'rem' {
+        $vw-factor: math.div($slope * 1600, 1rem);
+    }
+
+    @return clamp(#{$min}, calc(#{$intercept} + #{$vw-factor}vw), #{$max});
 }

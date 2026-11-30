@@ -4,6 +4,11 @@ import { defineConfig } from "eslint/config";
 
 export default defineConfig([
   {
+    ...js.configs.recommended,
+    files: ['vite.config.js', 'scripts/**/*.js'],
+    languageOptions: { globals: globals.node },
+  },
+  {
     files: ["src/**/*.js"],
 
     ...js.configs.recommended,

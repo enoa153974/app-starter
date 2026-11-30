@@ -4,10 +4,10 @@
 /* -------------------------------
  *  file import (base)
  * ---------------------------- */
-/* 共通スタイル */
-@use 'base/global';
 /* リセットcss */
 @use 'base/reset';
+/* 共通スタイル */
+@use 'base/global';
 
 /* -------------------------------
  *  file import (layout)
@@ -23,8 +23,6 @@
 /* -------------------------------
  *  file import (components/common)
  * ---------------------------- */
-@use 'components/common/header';
-@use 'components/common/footer';
 @use 'components/common/image-wrapper';
 @use 'components/common/section-title';
 @use 'components/common/grid';
@@ -32,49 +30,26 @@
 /* -------------------------------
  *  file import (components/section)
  * ---------------------------- */
-@use 'components/sections/hero';
 @use 'components/sections/section-block';
 /* -------------------------------
  *  file import (components/ui)
  * ---------------------------- */
 /* card */
 @use 'components/ui/card';
-/* feature */
-@use 'components/ui/feature-grid';
-/* feature-media */
-@use 'components/ui/feature-media';
-/* cta */
-@use 'components/ui/cta';
 /* button */
 @use 'components/ui/button';
 /* アコーディオン */
 @use 'components/ui/accordion';
-/* faq */
-@use 'components/ui/faq';
 /* tabs */
 @use 'components/ui/tabs';
 /* パンくずリストのcss */
 @use 'components/ui/breadcrumb';
-/* price-table */
-@use 'components/ui/price-table';
-/* price-plan */
-@use 'components/ui/price-plan';
 
-/* スライダー（カルーセル */
-@use 'components/ui/slider';
 
 /* pagenation*/
 @use 'components/ui/pagination';
-/* logo-list*/
-@use 'components/ui/logo-list';
 /* form */
 @use 'components/ui/form';
-/* スライダー（カルーセル）css */
-// @use 'components/ui/gallery-slider';
-/* タブメニューcss */
-// @use 'components/ui/tab-menu';
-/* パンくずリストのcss */
-// @use 'components/ui/breadcrumb';
 
 /* -------------------------------
  *  file import (foundation)

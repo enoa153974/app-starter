@@ -12,7 +12,7 @@ required=true
     id="name"
     name="name"
     required
-    class="c-form__control"
+    class="c-form__control" data-form-control
 />
 
 {{/components/form/form-group}}
@@ -23,7 +23,7 @@ label="お問い合わせ内容"
 id="message"
 }}
 
-<textarea id="message" class="c-form__control"></textarea>
+<textarea id="message" name="message" class="c-form__control" data-form-control></textarea>
 
 {{/components/form/form-group}}
 
@@ -33,7 +33,7 @@ label="お問い合わせ種別"
 id="type"
 }}
 
-<select id="type" class="c-form__control">
+<select id="type" name="type" class="c-form__control" data-form-control>
     <option>選択してください</option>
     <option>資料請求</option>
     <option>見積依頼</option>
@@ -43,7 +43,7 @@ id="type"
 
 --}}
 
-<div class="c-form__group">
+<div class="c-form__group" data-form-group>
 
     {{#if label}}
     <label class="c-form__label" for="{{id}}">
@@ -62,6 +62,6 @@ id="type"
     <p class="c-form__help">{{help}}</p>
     {{/if}}
 
-    <p class="c-form__error"></p>
+    <p class="c-form__error" data-form-error></p>
 
 </div>

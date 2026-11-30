@@ -1,62 +1,35 @@
-import { qs, qsa, removeClass, addClass } from "./dom.js";
+import { qs, qsa, toggleClass } from "./dom.js";
 
-export function initForm() {
+const initializedForms = new WeakSet();
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+export function initForm(form) {
+    if (!form || initializedForms.has(form)) return;
+    initializedForms.add(form);
 
-    document.addEventListener("DOMContentLoaded", () => {
+    form.addEventListener("submit", (event) => {
+        const groups = qsa("[data-form-group]", form);
 
-        const form = qs(".c-form", document);
+        for (const group of groups) {
+            const input = qs("[data-form-control]", group);
+            if (!input) continue;
 
-        if (!form) return;
-
-        form.addEventListener("submit", (e) => {
-
-            let isValid = true;
-
-            const groups = qsa(form, ".c-form__group");
-
-            groups.forEach(group => {
-
-                const input = qs(group, ".c-form__control");
-                const error = qs(group, ".c-form__error");
-
-                error.textContent = "";
-                removeClass(group, "is-error");
-
-                if (!input) return;
-
-                if (input.hasAttribute("required") && !input.value.trim()) {
-
-                    error.textContent = "必須項目です";
-                    addClass(group, "is-error");
-
-                    isValid = false;
-
-                }
-
-                if (input.type === "email") {
-
-                    const emailPattern =
-                        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-                    if (input.value && !emailPattern.test(input.value)) {
-
-                        error.textContent = "メールアドレスの形式が正しくありません";
-                        addClass(group, "is-error");
-
-                        isValid = false;
-
-                    }
-
-                }
-
-            });
-
-            if (!isValid) {
-                e.preventDefault();
+            let message = "";
+            if (input.required && !input.value.trim()) {
+                message = "必須項目です";
+            } else if (input.type === "email" && input.value && !emailPattern.test(input.value)) {
+                message = "メールアドレスの形式が正しくありません";
             }
 
-        });
-
+            const error = qs("[data-form-error]", group);
+            if (error) error.textContent = message;
+            toggleClass(group, "is-error", Boolean(message));
+            if (message) {
+                input.setAttribute("aria-invalid", "true");
+                event.preventDefault();
+            } else {
+                input.removeAttribute("aria-invalid");
+            }
+        }
     });
 }
