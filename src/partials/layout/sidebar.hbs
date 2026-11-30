@@ -1,0 +1,33 @@
+<aside class="l-app-shell__sidebar c-sidebar" id="{{shellId}}-sidebar" data-app-sidebar>
+    <div class="c-sidebar__header">
+        <div class="c-sidebar__identity" title="{{app.name}}">
+            {{#if app.logo}}
+            <img class="c-sidebar__logo" src="{{app.logo}}" alt="">
+            {{else}}
+            <svg class="c-sidebar__icon" aria-hidden="true" focusable="false">
+                <use href="#{{shellId}}-icon-app"></use>
+            </svg>
+            {{/if}}
+            <span class="c-sidebar__brand">{{app.name}}</span>
+        </div>
+        <button class="c-app-header__toggle c-sidebar__close" type="button" data-app-close aria-label="メニューを閉じる">
+            <svg aria-hidden="true" focusable="false">
+                <use href="#{{shellId}}-icon-close"></use>
+            </svg>
+        </button>
+    </div>
+    <nav class="c-sidebar__nav" aria-label="メインナビゲーション">
+        <ul class="c-sidebar__list">
+            {{#each navigation}}
+            <li>
+                <a class="c-sidebar__link" href="{{href}}" title="{{label}}" {{#if current}}aria-current="page"{{/if}}>
+                    <svg class="c-sidebar__icon" aria-hidden="true" focusable="false">
+                        <use href="#{{../shellId}}-icon-{{icon}}"></use>
+                    </svg>
+                    <span class="c-sidebar__label">{{label}}</span>
+                </a>
+            </li>
+            {{/each}}
+        </ul>
+    </nav>
+</aside>

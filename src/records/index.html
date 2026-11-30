@@ -1,16 +1,11 @@
 <!doctype html>
 <html lang="ja">
 <head>
-    {{> layout/head title="一覧"}}
+    {{> layout/head title="データ一覧" appName=app.name}}
 </head>
 <body>
-    <main class="l-main l-container">
-        <h1>一覧</h1>
-        <ul>
-            <li><a href="../">ダッシュボード</a></li>
-            <li><a href="./edit/">詳細／編集</a></li>
-        </ul>
-    </main>
+    {{#> layout/app-shell shellId="app" app=app navigation=navigation title="データ一覧"}}
+    {{/layout/app-shell}}
     <script type="module" src="/main.js"></script>
 </body>
 </html>

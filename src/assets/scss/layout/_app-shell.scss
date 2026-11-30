@@ -1,0 +1,98 @@
+@use '../foundation/import' as *;
+
+.l-app-shell {
+    --app-sidebar-mode: desktop;
+
+    display: grid;
+    grid-template-columns: minmax(0, var(--sidebar-width)) minmax(0, 1fr);
+    block-size: 100vh;
+    block-size: 100dvh;
+    overflow: hidden;
+
+    &[data-sidebar-collapsed] {
+        grid-template-columns: minmax(0, var(--sidebar-collapsed-width)) minmax(0, 1fr);
+    }
+
+    &__icons {
+        position: absolute;
+        inline-size: 0;
+        block-size: 0;
+        overflow: hidden;
+    }
+
+    &__workspace {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        min-block-size: 0;
+        min-inline-size: 0;
+    }
+
+    &__sidebar {
+        min-block-size: 0;
+        min-inline-size: 0;
+        overflow: auto;
+        overscroll-behavior: contain;
+    }
+
+    &__main {
+        display: grid;
+        align-content: start;
+        gap: var(--space-r);
+        min-inline-size: 0;
+        padding: var(--space-r);
+        overflow: auto;
+        overscroll-behavior: contain;
+        overflow-wrap: anywhere;
+    }
+
+    &__panel {
+        padding: var(--space-r);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        background: var(--color-surface);
+    }
+
+    &__section-title {
+        margin-block-end: var(--space-2xs);
+        font-size: var(--font-size-section-title);
+    }
+
+    &__overlay {
+        display: none;
+    }
+}
+
+@include media-query(lg) {
+    .l-app-shell {
+        --app-sidebar-mode: drawer;
+
+        &,
+        &[data-sidebar-collapsed] {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        &__main {
+            padding: var(--space-s);
+        }
+
+        &__sidebar {
+            position: fixed;
+            z-index: 2;
+            inset-block: 0;
+            inset-inline-start: 0;
+            inline-size: min(100%, var(--sidebar-width));
+        }
+
+        &:not([data-drawer-open]) &__sidebar {
+            visibility: hidden;
+        }
+
+        &__overlay:not([hidden]) {
+            position: fixed;
+            z-index: 1;
+            inset: 0;
+            display: block;
+            background: var(--color-overlay);
+        }
+    }
+}

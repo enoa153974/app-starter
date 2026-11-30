@@ -13,6 +13,7 @@
  *  file import (layout)
  * ---------------------------- */
 @use 'layout/main';
+@use 'layout/app-shell';
 @use "layout/layout-section";
 @use "layout/container";
 @use "layout/stack";
@@ -23,6 +24,9 @@
 /* -------------------------------
  *  file import (components/common)
  * ---------------------------- */
+@use 'components/common/app-header';
+@use 'components/common/sidebar';
+@use 'components/common/page-header';
 @use 'components/common/image-wrapper';
 @use 'components/common/section-title';
 @use 'components/common/grid';

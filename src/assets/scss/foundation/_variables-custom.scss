@@ -1,3 +1,4 @@
+@use 'sass:meta';
 @use './setting' as v;
 @use './function' as *;
 
@@ -7,11 +8,24 @@
     // ==================================================
 
     --main-color: #{v.$main-color};
+    --main-color-hover: #{v.$main-color-hover};
+    --main-color-light: #{v.$main-color-light};
     --sub-color: #{v.$sub-color};
     --accent-color: #{v.$accent-color};
     --bg-color: #{v.$bg-color};
     --text-color: #{v.$text-color};
     --text-color-sub: #{v.$text-color-sub};
+    --color-surface: #{v.$surface-color};
+    --color-sidebar: #{v.$sidebar-color};
+    --color-border: #{v.$border-color};
+    --color-text-muted: #{v.$text-muted-color};
+    --color-success: #{v.$success-color};
+    --color-warning: #{v.$warning-color};
+    --color-danger: #{v.$danger-color};
+    --color-focus: #{v.$focus-color};
+    --color-disabled-text: #{v.$disabled-text-color};
+    --color-disabled-bg: #{v.$disabled-bg-color};
+    --color-overlay: #{v.$overlay-color};
 
 
     /* ボタンカラー分け */
@@ -25,7 +39,7 @@
     // ■フォント設定
     // ==================================================
     /* 日本語フォント */
-    --font-jp: #{v.$font-jp};
+    --font-jp: #{meta.inspect(v.$font-jp)};
     /* 英語フォント（英字・飾りなど） */
     --font-en: #{v.$font-en};
     /* キャッチコピー専用フォント */
@@ -43,7 +57,11 @@
     --font-size-sm: #{fluid(0.8125rem, 0.9375rem)};
 
     /* base */
-    --font-size-base: #{fluid(0.875rem, 1rem)};
+    --font-size-base: #{v.$font-size-base};
+    --font-size-caption: #{v.$font-size-caption};
+    --font-size-page-title: #{v.$font-size-page-title};
+    --font-size-section-title: #{v.$font-size-section-title};
+    --line-height-base: #{v.$line-height-base};
 
     /* lg */
     --font-size-lg: #{fluid(1rem, 1.25rem)};
@@ -153,7 +171,7 @@
     // ------------------------------
     // ◆幅（width）・高さ（height）
     // ------------------------------
-    // NOTE: import.scssで数値を上書き調整
+    // NOTE: _setting.scssで数値を上書き調整
     --container-max-width: #{v.$container-max-width};
     --container-sub-max-width: #{v.$container-sub-max-width};
     --space-container: #{v.$space-container};
@@ -162,6 +180,9 @@
 
     /* === ヘッダー・フッターの高さ === */
     --header-height: #{v.$header-height};
+    --sidebar-width: #{v.$sidebar-width};
+    --sidebar-collapsed-width: #{v.$sidebar-collapsed-width};
+    --control-height: #{v.$control-height};
     --footer-height: #{v.$footer-height};
     --sp-header-height: #{v.$sp-header-height};
     --sp-footer-height: #{v.$sp-footer-height};

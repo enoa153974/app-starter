@@ -1,0 +1,13 @@
+<div class="c-page-header">
+    <div class="c-page-header__heading">
+        <h1 class="c-page-header__title">{{title}}</h1>
+        {{#if description}}
+        <p class="c-page-header__description">{{description}}</p>
+        {{/if}}
+    </div>
+    {{#if actionsPartial}}
+    <div class="c-page-header__actions">
+        {{> (lookup . "actionsPartial")}}
+    </div>
+    {{/if}}
+</div>

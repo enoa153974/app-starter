@@ -1,0 +1,12 @@
+<div class="l-app-shell" data-app-shell>
+    {{> ui/app-icons prefix=shellId}}
+    {{> layout/sidebar app=app navigation=navigation shellId=shellId}}
+    <div class="l-app-shell__workspace" data-app-workspace>
+        {{> layout/app-header shellId=shellId actionsPartial=headerActionsPartial}}
+        <main class="l-app-shell__main">
+            {{> layout/page-header title=title description=description actionsPartial=pageActionsPartial}}
+            {{> @partial-block}}
+        </main>
+    </div>
+    <div class="l-app-shell__overlay" data-app-overlay aria-hidden="true" hidden></div>
+</div>

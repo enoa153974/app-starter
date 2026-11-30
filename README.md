@@ -32,4 +32,11 @@ npm run preview
 
 DOM取得は `qs(selector, root)`・`qsa(selector, root)` を使います。依存や機能を追加する際は [開発規約](AGENTS.md) と [技術設計](docs/03_architecture.md) を参照してください。
 
-今回の実装は3画面の入口と開発基盤までです。共通画面枠、データ操作、UIカタログは [開発工程](docs/05_tasks.md) に記載しています。
+## 共通レイアウトの設定
+
+- アプリ名とロゴは `src/data/app.json` で設定します。`name` はサイドバーとブラウザータブに表示されます。`logo: null` では共通のラインアイコンを使います。ロゴを指定する場合は、たとえば `src/public/images/app-logo.svg` にファイルを置き、`"logo": "/images/app-logo.svg"` と設定します。
+- ナビの表示名・順序・リンク先は `src/data/navigation.json` で調整します。`path` は `src/` から見たHTML入口で、たとえば `records/index.html` と指定します。`icon` は `src/partials/ui/app-icons.hbs` のアイコン名です。
+- 配色・余白・文字・サイズの一覧と変更例は [Foundation設計ガイド](src/assets/scss/foundation/README.md) を参照してください。
+- ページは `layout/app-shell` に `shellId`、`app`、`navigation`、`title` を渡し、本文をパーシャルブロックで指定します。説明が必要なページは `description` を渡します。共通ヘッダーとページヘッダーの操作は `headerActionsPartial` または `pageActionsPartial` に、登録済みのパーシャル名を指定します。ページ単位で最大幅が必要なら本文の親要素に設定します。
+
+フォーム・データ連携・UIカタログの工程は [開発工程](docs/05_tasks.md) を参照してください。

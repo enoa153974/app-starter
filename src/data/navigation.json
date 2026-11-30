@@ -1,0 +1,20 @@
+[
+  {
+    "id": "dashboard",
+    "label": "ダッシュボード",
+    "path": "index.html",
+    "icon": "dashboard"
+  },
+  {
+    "id": "records",
+    "label": "データ一覧",
+    "path": "records/index.html",
+    "icon": "list"
+  },
+  {
+    "id": "record-edit",
+    "label": "詳細／編集",
+    "path": "records/edit/index.html",
+    "icon": "edit"
+  }
+]

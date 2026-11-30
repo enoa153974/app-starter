@@ -1,0 +1,119 @@
+@use '../../foundation/import' as *;
+
+.c-sidebar {
+    border-inline-end: 1px solid var(--color-border);
+    background: var(--color-sidebar);
+
+    &__header {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2xs);
+        min-block-size: var(--header-height);
+        padding-inline: var(--space-2xs);
+        border-block-end: 1px solid var(--color-border);
+    }
+
+    &__identity {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        gap: var(--space-xs);
+        min-inline-size: 0;
+        padding-inline: var(--space-2xs);
+        font-weight: var(--font-weight-bold);
+    }
+
+    &__logo,
+    &__icon {
+        flex: 0 0 auto;
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+    }
+
+    &__logo {
+        object-fit: contain;
+    }
+
+    &__icon {
+        fill: none;
+        stroke: currentcolor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    &__brand {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__close.c-app-header__toggle:not([hidden]) {
+        display: none;
+    }
+
+    &__nav {
+        padding: var(--space-xs) var(--space-2xs);
+    }
+
+    &__list {
+        display: grid;
+        gap: var(--space-3xs);
+    }
+
+    &__label {
+        min-inline-size: 0;
+    }
+
+    &__link {
+        display: flex;
+        align-items: center;
+        gap: var(--space-xs);
+        min-block-size: var(--control-height);
+        padding: var(--space-3xs) var(--space-2xs);
+        border-radius: var(--radius);
+        color: var(--text-color);
+        overflow-wrap: anywhere;
+        transition: none;
+
+        &:hover {
+            color: var(--main-color-hover);
+            background: var(--main-color-light);
+            opacity: 1;
+        }
+
+        &[aria-current='page'] {
+            color: var(--text-color-sub);
+            background: var(--main-color);
+        }
+
+        &[aria-current='page']:hover {
+            background: var(--main-color-hover);
+        }
+    }
+}
+
+.l-app-shell[data-sidebar-collapsed] .c-sidebar {
+    &__identity,
+    &__link {
+        position: relative;
+        justify-content: center;
+        padding-inline: 0;
+    }
+
+    &__brand,
+    &__label {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        white-space: nowrap;
+        clip-path: inset(50%);
+    }
+}
+
+@include media-query(lg) {
+    .c-sidebar__close.c-app-header__toggle:not([hidden]) {
+        display: grid;
+    }
+}

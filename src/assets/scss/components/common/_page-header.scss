@@ -1,0 +1,27 @@
+.c-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-s);
+
+    &__heading {
+        min-inline-size: 0;
+    }
+
+    &__title {
+        font-size: var(--font-size-page-title);
+    }
+
+    &__description {
+        margin-block-start: var(--space-3xs);
+        color: var(--color-text-muted);
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2xs);
+        min-inline-size: 0;
+    }
+}

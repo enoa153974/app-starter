@@ -3,7 +3,7 @@
 body {
     font-family: var(--font-jp);
     font-size: var(--font-size-base);
-    line-height: 1.7;
+    line-height: var(--line-height-base);
     color: var(--text-color);
     background-color: var(--bg-color);
 }
@@ -23,6 +23,13 @@ h2 {
 h3 {
     font-size: var(--font-size-xl);
     line-height: 1.3;
+}
+
+/* キーボード操作時のフォーカス */
+
+:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
 }
 
 /* 画像 */

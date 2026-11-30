@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 
 /* -------------------------------
  * container-size
@@ -32,7 +34,10 @@ $breakpoint-list: (
 /* -------------------------------
  * layout heights
  * ---------------------------- */
-$header-height: 140px !default;
+$header-height: 56px !default;
+$sidebar-width: 240px !default;
+$sidebar-collapsed-width: 64px !default;
+$control-height: 40px !default;
 $footer-height: 120px !default;
 $sp-header-height: 63px !default;
 $sp-footer-height: 150px !default;
@@ -69,25 +74,44 @@ $layout-switch-threshold: 600px!default;
  * radius
  * ---------------------------- */
 $radius-sm: 4px !default;
-$radius: 10px !default;
-$radius-md: 12px !default;
+$radius: 6px !default;
+$radius-md: 8px !default;
 $radius-lg: 16px !default;
 $radius-xl: 24px !default;
 
 /* -------------------------------
  * theme color
  * ---------------------------- */
-$main-color: #2e499d !default;
+$default-primary: #0f766e;
+$main-color: $default-primary !default;
+$main-color-hover: if(sass($main-color == $default-primary): #115e59; else: color.mix(#000, $main-color, $weight: 22%)) !default;
+$main-color-light: if(sass($main-color == $default-primary): #f0fdfa; else: color.mix(#fff, $main-color, $weight: 94%)) !default;
 $sub-color: #d13209 !default;
 $accent-color: #ffde00 !default;
-$bg-color: #f2ede1 !default;
-$text-color: #333 !default;
+$bg-color: #f8fafc !default;
+$text-color: #1e293b !default;
 $text-color-sub: #fff !default;
+$surface-color: #fff !default;
+$sidebar-color: $surface-color !default;
+$border-color: #e2e8f0 !default;
+$text-muted-color: #64748b !default;
+$success-color: #15803d !default;
+$warning-color: #b45309 !default;
+$danger-color: #dc2626 !default;
+$focus-color: $main-color-hover !default;
+$disabled-text-color: #64748b !default;
+$disabled-bg-color: #f1f5f9 !default;
+$overlay-color: #0f172a66 !default;
 
 /* -------------------------------
  * font family
  * ---------------------------- */
-$font-jp: 'Noto Sans JP', serif !default;
+$font-jp: (system-ui, -apple-system, blinkmacsystemfont, 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif) !default;
+$font-size-base: 0.875rem !default;
+$font-size-caption: 0.75rem !default;
+$font-size-page-title: 1.5rem !default;
+$font-size-section-title: 1.125rem !default;
+$line-height-base: 1.6 !default;
 $font-en: 'Pacifico', cursive !default;
 $font-copy: 'Klee One', serif !default;
 

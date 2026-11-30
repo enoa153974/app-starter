@@ -1,0 +1,13 @@
+<header class="c-app-header">
+    <button class="c-app-header__toggle" type="button" data-app-toggle
+        aria-controls="{{shellId}}-sidebar" aria-expanded="true" aria-label="サイドバーを折りたたむ" hidden>
+        <svg aria-hidden="true" focusable="false">
+            <use href="#{{shellId}}-icon-menu"></use>
+        </svg>
+    </button>
+    {{#if actionsPartial}}
+    <div class="c-app-header__actions">
+        {{> (lookup . "actionsPartial")}}
+    </div>
+    {{/if}}
+</header>
