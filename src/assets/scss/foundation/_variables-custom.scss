@@ -1,0 +1,177 @@
+@use './setting' as v;
+@use './function' as *;
+
+:root {
+    // ==================================================
+    // ■ 基本設定
+    // ==================================================
+
+    --main-color: #{v.$main-color};
+    --sub-color: #{v.$sub-color};
+    --accent-color: #{v.$accent-color};
+    --bg-color: #{v.$bg-color};
+    --text-color: #{v.$text-color};
+    --text-color-sub: #{v.$text-color-sub};
+
+
+    /* ボタンカラー分け */
+    // --web-base:  46, 73, 157;
+    // --grf-base: 209, 50, 9;
+    // --illust-base: 255, 222, 0;
+    // --pop-base: 199, 199, 199;
+
+
+    // ==================================================
+    // ■フォント設定
+    // ==================================================
+    /* 日本語フォント */
+    --font-jp: #{v.$font-jp};
+    /* 英語フォント（英字・飾りなど） */
+    --font-en: #{v.$font-en};
+    /* キャッチコピー専用フォント */
+    --font-copy: #{v.$font-copy};
+
+
+    // ------------------------------
+    // ◆ フォントサイズ（可変 / 基準：1440px）
+    // ------------------------------
+
+    /* xs */
+    --font-size-xs: #{fluid(0.75rem, 0.875rem)};
+
+    /* sm */
+    --font-size-sm: #{fluid(0.8125rem, 0.9375rem)};
+
+    /* base */
+    --font-size-base: #{fluid(0.875rem, 1rem)};
+
+    /* lg */
+    --font-size-lg: #{fluid(1rem, 1.25rem)};
+
+    /* xl */
+    --font-size-xl: #{fluid(1.125rem, 1.5rem)};
+
+    /* lg2 */
+    --font-size-lg2: #{fluid(1.25rem, 1.75rem)};
+
+    /* xl2 */
+    --font-size-xl2: #{fluid(1.375rem, 2rem)};
+
+    /* 2xl */
+    --font-size-2xl: #{fluid(1.5rem, 2.25rem)};
+
+    /* 3xl */
+    --font-size-3xl: #{fluid(1.875rem, 2.75rem)};
+
+    /* 4xl */
+    --font-size-4xl: #{fluid(2.25rem, 3.25rem)};
+
+    /* 5xl */
+    --font-size-5xl: #{fluid(3rem, 4.5rem)};
+
+
+    // ------------------------------
+    // ◆ フォントウェイト
+    // ------------------------------
+
+    /* 通常 */
+    --font-weight-normal: 400;
+    /* セミボールド（中太字） */
+    --font-weight-semibold: 500;
+    /* ボールド（太字） */
+    --font-weight-bold: 700;
+
+
+    // ------------------------------
+    // ◆ space size（固定値）
+    // ------------------------------
+    --space-6xl: #{v.$space-6xl};
+    --space-5xl: #{v.$space-5xl};
+    --space-4xl: #{v.$space-4xl};
+    --space-3xl: #{v.$space-3xl};
+    --space-2xl: #{v.$space-2xl};
+    --space-xl: #{v.$space-xl};
+    --space-l: #{v.$space-l};
+    --space-m: #{v.$space-m};
+    --space-r: #{v.$space-r};
+    --space-s: #{v.$space-s};
+    --space-xs: #{v.$space-xs};
+    --space-2xs: #{v.$space-2xs};
+    --space-3xs: #{v.$space-3xs};
+    --space-4xs: #{v.$space-4xs};
+
+
+    // ------------------------------
+    // ◆ section space
+    // ------------------------------
+    --space-section: #{v.$space-section};
+    --space-section-sm: #{v.$space-section-sm};
+    --space-section-lg: #{v.$space-section-lg};
+
+
+    // ------------------------------
+    // ◆ Layout(swither)
+    // ------------------------------
+    --layout-switch-threshold: #{v.$layout-switch-threshold};
+
+
+    // ------------------------------
+    // ◆ fluid spacing（viewport連動余白）
+    // ------------------------------
+
+    /* xs: 0.25rem〜0.5rem（4px〜8px） */
+    --space-fluid-xs: clamp(0.25rem, 0.56vw, 0.5rem);
+
+    /* xs2: 0.375rem〜0.75rem（6px〜12px） */
+    --space-fluid-xs2: clamp(0.375rem, 0.83vw, 0.75rem);
+
+    /* sm: 0.5rem〜1rem（8px〜16px）※ベースに使いやすい */
+    --space-fluid-sm: clamp(0.5rem, 1.11vw, 1rem);
+
+    /* sm2: 0.625rem〜1.25rem（10px〜20px） */
+    --space-fluid-sm2: clamp(0.625rem, 1.38vw, 1.25rem);
+
+    /* base: 1.125rem〜1.5rem（18px〜24px）※段落間など */
+    --space-fluid-base: clamp(1.125rem, 1.66vw, 1.5rem);
+
+    /* base2: 0.875rem〜1.75rem（14px〜28px）※段落とセクション内の中間 */
+    --space-fluid-base2: clamp(0.875rem, 1.94vw, 1.75rem);
+
+    /* lg: 1.125rem〜2rem（18px〜32px）※セクション内余白 */
+    --space-fluid-lg: clamp(1.125rem, 2.22vw, 2rem);
+
+    /* lg2: 1.25rem〜2.5rem（20px〜40px）※内外間の中間 */
+    --space-fluid-lg2: clamp(1.25rem, 2.78vw, 2.5rem);
+
+    /* lg3: 1.375rem〜2.625rem（22px〜42px）※やや広めの外枠 */
+    --space-fluid-lg3: clamp(1.375rem, 2.92vw, 2.625rem);
+
+    /* xl: 1.5rem〜3rem（24px〜48px）※セクション外や明確な区切り */
+    --space-fluid-xl: clamp(1.5rem, 3.33vw, 3rem);
+
+
+    // ------------------------------
+    // ◆幅（width）・高さ（height）
+    // ------------------------------
+    // NOTE: import.scssで数値を上書き調整
+    --container-max-width: #{v.$container-max-width};
+    --container-sub-max-width: #{v.$container-sub-max-width};
+    --space-container: #{v.$space-container};
+    --base-gap-size: #{v.$base-gap-size};
+
+
+    /* === ヘッダー・フッターの高さ === */
+    --header-height: #{v.$header-height};
+    --footer-height: #{v.$footer-height};
+    --sp-header-height: #{v.$sp-header-height};
+    --sp-footer-height: #{v.$sp-footer-height};
+
+
+    /* === 角丸サイズ設定 === */
+    --radius-sm: #{v.$radius-sm};
+    --radius: #{v.$radius};
+    --radius-md: #{v.$radius-md};
+    --radius-lg: #{v.$radius-lg};
+    --radius-xl: #{v.$radius-xl};
+
+}

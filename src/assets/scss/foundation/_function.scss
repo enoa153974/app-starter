@@ -1,0 +1,13 @@
+@use './_setting.scss' as v;
+@use "sass:math";
+
+@function fluid($min, $max, $min-vw: 768, $max-vw: 1440) {
+    $min-num: math.div($min, 1rem);
+    $max-num: math.div($max, 1rem);
+    $slope: math.div(($max-num - $min-num), ($max-vw - $min-vw));
+    $intercept: $min-num - ($slope * $min-vw);
+
+    @return clamp(#{$min},
+        calc(#{$intercept}rem + #{$slope * 100}vw),
+        #{$max});
+}
