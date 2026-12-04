@@ -45,18 +45,6 @@
         overflow-wrap: anywhere;
     }
 
-    &__panel {
-        padding: var(--space-r);
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius-md);
-        background: var(--color-surface);
-    }
-
-    &__section-title {
-        margin-block-end: var(--space-2xs);
-        font-size: var(--font-size-section-title);
-    }
-
     &__overlay {
         display: none;
     }

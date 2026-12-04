@@ -1,0 +1,18 @@
+{{#if href}}
+    {{#if (safeButtonHref href disabled loading)}}
+    <a class="{{buttonClasses variant size fullWidth label}}" href="{{safeButtonHref href disabled loading}}"{{#unless label}} aria-label="{{accessibleLabel}}"{{/unless}}>
+        {{> ui/button-content label=label icon=icon iconPrefix=iconPrefix}}
+    </a>
+    {{else}}
+    <span class="{{buttonClasses variant size fullWidth label}}" role="link" aria-disabled="true"{{#unless label}} aria-label="{{accessibleLabel}}"{{/unless}}>
+        {{> ui/button-content label=label icon=icon iconPrefix=iconPrefix}}
+    </span>
+    {{/if}}
+{{else}}
+    <button class="{{buttonClasses variant size fullWidth label}}" type="{{buttonType type}}"
+        {{#if (buttonDisabled disabled loading)}}disabled{{/if}}{{#if loading}} aria-busy="true"{{/if}}
+        {{#unless label}}aria-label="{{#if loading}}{{#if loadingLabel}}{{loadingLabel}}{{else}}処理中{{/if}}{{else}}{{accessibleLabel}}{{/if}}"{{/unless}}
+        {{#if demoAction}}data-ui-demo-action="{{demoAction}}"{{/if}}>
+        {{> ui/button-content label=label icon=icon iconPrefix=iconPrefix loadingLabel=loadingLabel supportsLoading=true}}
+    </button>
+{{/if}}

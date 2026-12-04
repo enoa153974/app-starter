@@ -8,6 +8,22 @@ import navigation from './src/data/navigation.json';
 
 const root = fileURLToPath(new URL('./src/', import.meta.url));
 
+function safeButtonHref(href, disabled, loading) {
+    if (disabled || loading || typeof href !== 'string' || !href || /[\s\\\p{Cc}]/u.test(href) || href.startsWith('//')) return '';
+    if (!/^[a-z][a-z\d+.-]*:/i.test(href)) return href;
+    if (!/^https?:\/\//i.test(href)) return '';
+    return URL.canParse(href) ? href : '';
+}
+
+function buttonClasses(variant, size, fullWidth, label) {
+    const classes = ['c-button'];
+    if (['primary', 'secondary', 'outline', 'ghost', 'danger'].includes(variant)) classes.push(`c-button--${variant}`);
+    if (['small', 'large'].includes(size)) classes.push(`c-button--${size}`);
+    if (fullWidth) classes.push('c-button--full');
+    if (!label) classes.push('c-button--icon-only');
+    return classes.join(' ');
+}
+
 if (app.logo !== null && (
     typeof app.logo !== 'string' ||
     !/^\/(?:[\w-]+\/)*[\w.-]+\.(?:svg|png|jpe?g|webp|avif)$/i.test(app.logo) ||
@@ -36,6 +52,7 @@ function pageContext(pagePath) {
 
 export default defineConfig({
     root,
+    appType: 'mpa',
     base: './',
     css: {
         preprocessorOptions: { scss: { api: 'modern' } },
@@ -44,6 +61,12 @@ export default defineConfig({
         handlebars({
             partialDirectory: resolve(root, 'partials'),
             context: pageContext,
+            helpers: {
+                safeButtonHref,
+                buttonClasses,
+                buttonDisabled: (disabled, loading) => Boolean(disabled || loading),
+                buttonType: (type) => ['submit', 'reset'].includes(type) ? type : 'button',
+            },
         }),
     ],
     build: {

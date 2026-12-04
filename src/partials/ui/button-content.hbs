@@ -1,0 +1,13 @@
+{{#if icon}}
+<svg class="c-button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <use href="#{{iconPrefix}}-icon-{{icon}}"></use>
+</svg>
+{{/if}}
+{{#if label}}
+<span class="c-button__labels">
+    <span class="c-button__label" data-ui-button-label>{{label}}</span>
+    {{#if supportsLoading}}
+    <span class="c-button__loading-label">{{#if loadingLabel}}{{loadingLabel}}{{else}}処理中{{/if}}</span>
+    {{/if}}
+</span>
+{{/if}}

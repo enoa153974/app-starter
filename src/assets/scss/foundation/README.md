@@ -221,6 +221,7 @@ foundation は
 | `$text-muted-color` | `--color-text-muted` | 説明・補足 | `#64748B` |
 | `$text-color-sub` | `--text-color-sub` | Primary上の文字・アイコン | `#FFFFFF` |
 | `$success-color` | `--color-success` | 成功状態 | `#15803D` |
+| `$info-color` | `--color-info` | 情報・案内の状態 | `#1D4ED8` |
 | `$warning-color` | `--color-warning` | 注意状態 | `#B45309` |
 | `$danger-color` | `--color-danger` | エラー・危険な操作 | `#DC2626` |
 | `$focus-color` | `--color-focus` | キーボードフォーカス。既定でPrimary hoverを継承 | `#115E59` |

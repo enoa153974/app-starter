@@ -1,0 +1,17 @@
+{{#> ui/card}}
+    <dl class="c-kpi-card">
+        <dt class="c-kpi-card__label">
+            {{#if icon}}
+            <svg class="c-kpi-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <use href="#{{iconPrefix}}-icon-{{icon}}"></use>
+            </svg>
+            {{/if}}
+            {{label}}
+        </dt>
+        <dd class="c-kpi-card__metric">
+            <span class="c-kpi-card__value">{{value}}</span>
+            {{#if unit}}<span class="c-kpi-card__unit">{{unit}}</span>{{/if}}
+        </dd>
+        {{#if description}}<dd class="c-kpi-card__description">{{description}}</dd>{{/if}}
+    </dl>
+{{/ui/card}}

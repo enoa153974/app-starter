@@ -40,6 +40,8 @@
  * ---------------------------- */
 /* card */
 @use 'components/ui/card';
+@use 'components/ui/kpi-card';
+@use 'components/ui/badge';
 /* button */
 @use 'components/ui/button';
 /* アコーディオン */
@@ -72,3 +74,4 @@
 @use 'utility/responsive';
 @use 'utility/text';
 @use 'utility/visually-hidden';
+@use 'pages/dashboard';

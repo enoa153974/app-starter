@@ -1,0 +1,19 @@
+.c-badge {
+    --badge-tone: var(--color-text-muted);
+
+    display: inline-block;
+    max-inline-size: 100%;
+    padding: var(--space-3xs) var(--space-2xs);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--color-surface), var(--badge-tone) 10%);
+    color: color-mix(in srgb, var(--badge-tone), var(--text-color) 30%);
+    font-size: var(--font-size-caption);
+    font-weight: var(--font-weight-semibold);
+    overflow-wrap: anywhere;
+
+    &--primary { --badge-tone: var(--main-color); }
+    &--info { --badge-tone: var(--color-info); }
+    &--success { --badge-tone: var(--color-success); }
+    &--warning { --badge-tone: var(--color-warning); }
+    &--danger { --badge-tone: var(--color-danger); }
+}

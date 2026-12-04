@@ -1,142 +1,144 @@
-/* ==================================================
-    Component: Button
-    --------------------------------------------------
-    汎用ボタンコンポーネント
-
-    使用例
-    ---------------------------------
-    ◆基本
-    <a class="c-button">詳しく見る</a>
-
-    ◆primary
-    <a class="c-button c-button--primary">
-        お問い合わせ
-    </a>
-
-    ◆outline
-    <a class="c-button c-button--outline">
-        資料ダウンロード
-    </a>
-
-    ◆矢印つきボタン
-    <a class="c-button c-button--arrow">
-    詳しく見る
-    </a>
-
-    ◆アイコン付きボタン
-    <a class="c-button c-button--icon">
-        <span class="c-button__label">資料ダウンロード</span>
-        <span class="c-button__icon">
-        <img src="/images/icon-download.svg" alt="">
-        </span>
-    </a>
-
-    buttonタグ
-    <button class="c-button">
-        送信
-    </button>
-
-================================================== */
-
 .c-button {
+    --button-height: var(--control-height);
+    --button-bg: var(--bg-color);
+    --button-text: var(--text-color);
+    --button-border: transparent;
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
-    padding: 12px 24px;
-
-    font-size: var(--font-size-sm);
-    font-weight: 600;
-
+    gap: var(--space-2xs);
+    min-block-size: var(--button-height);
+    max-inline-size: 100%;
+    padding: var(--space-3xs) var(--space-s);
+    border: 1px solid var(--button-border);
     border-radius: var(--radius);
+    background: var(--button-bg);
+    color: var(--button-text);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    text-align: center;
+    overflow-wrap: anywhere;
 
-    background: #eee;
-    color: #333;
+    &:is(:hover, :active):not(:disabled, [aria-disabled='true']) {
+        background: color-mix(in srgb, var(--button-bg), var(--button-text) 10%);
+        opacity: 1;
+    }
 
-    transition: 0.3s;
-}
+    &:active:not(:disabled, [aria-disabled='true']) {
+        box-shadow: inset 0 0 0 1px currentcolor;
+    }
 
-.c-button:hover {
-    opacity: .8;
-}
+    &:is(:disabled, [aria-disabled='true']) {
+        border-color: var(--color-border);
+        background: var(--color-disabled-bg);
+        color: var(--color-disabled-text);
+        cursor: default;
+        opacity: 1;
+    }
 
+    &[aria-busy='true'] {
+        cursor: progress;
+    }
 
-/* ------------------------------
-    primary
------------------------------- */
+    &--primary {
+        --button-bg: var(--main-color);
+        --button-text: var(--text-color-sub);
 
-.c-button--primary {
-    background: var(--main-color);
-    color: #fff;
-}
+        &:is(:hover, :active):not(:disabled, [aria-disabled='true']) {
+            background: var(--main-color-hover);
+        }
+    }
 
+    &--outline {
+        --button-bg: var(--color-surface);
+        --button-border: var(--color-border);
+    }
 
-/* ------------------------------
-    outline
------------------------------- */
+    &--ghost {
+        --button-bg: transparent;
 
-.c-button--outline {
-    background: transparent;
-    border: 1px solid var(--main-color);
-    color: var(--main-color);
-}
+        &:is(:hover, :active):not(:disabled, [aria-disabled='true']) {
+            background: var(--main-color-light);
+        }
+    }
 
+    &--danger {
+        --button-bg: var(--color-danger);
+        --button-text: var(--text-color-sub);
 
-/* ------------------------------
-    arrow
--------------------------------------------------- */
+        &:is(:hover, :active):not(:disabled, [aria-disabled='true']) {
+            background: color-mix(in srgb, var(--color-danger), var(--text-color) 18%);
+        }
+    }
 
-.c-button--arrow {
-    position: relative;
-    gap: 8px;
-}
+    &--small {
+        --button-height: calc(var(--control-height) - var(--space-2xs));
 
-.c-button--arrow::after {
-    content: "→";
-    font-size: 0.9em;
-    transition: transform .3s;
-}
+        padding-inline: var(--space-xs);
+        font-size: var(--font-size-caption);
+    }
 
-.c-button--arrow:hover::after {
-    transform: translateX(4px);
-}
+    &--large {
+        --button-height: calc(var(--control-height) + var(--space-2xs));
 
-/* ------------------------------
-    icon
--------------------------------------------------- */
+        padding-inline: var(--space-r);
+    }
 
-.c-button--icon {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-}
+    &--full {
+        inline-size: 100%;
+    }
 
-/* アイコン */
+    &--icon-only {
+        inline-size: var(--button-height);
+        padding-inline: 0;
 
-.c-button__icon {
-    display: inline-flex;
-    align-items: center;
-}
+        &[aria-busy='true'] {
+            position: relative;
 
-.c-button__icon img,
-.c-button__icon svg {
-    width: 1em;
-    height: 1em;
-}
+            &::after {
+                position: absolute;
+                inline-size: 1em;
+                block-size: 1em;
+                border: 2px solid currentcolor;
+                border-inline-end-color: transparent;
+                border-radius: 50%;
+                content: '';
+            }
 
+            .c-button__icon {
+                visibility: hidden;
+            }
+        }
+    }
 
-/* ------------------------------
-    icon position
------------------------------- */
+    &__icon {
+        flex: none;
+        inline-size: 1.15em;
+        block-size: 1.15em;
+        fill: none;
+        stroke: currentcolor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
 
-/* アイコン右 */
+    &__labels {
+        display: grid;
+        min-inline-size: 0;
+    }
 
-.c-button--icon-right {
-    flex-direction: row;
-}
+    &__label,
+    &__loading-label {
+        grid-area: 1 / 1;
+    }
 
-/* アイコン左 */
+    &__loading-label,
+    &[aria-busy='true'] &__label {
+        visibility: hidden;
+    }
 
-.c-button--icon-left {
-    flex-direction: row-reverse;
+    &[aria-busy='true'] &__loading-label {
+        visibility: visible;
+    }
 }

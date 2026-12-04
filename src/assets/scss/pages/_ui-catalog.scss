@@ -1,0 +1,19 @@
+.l-ui-catalog {
+    &__section {
+        display: grid;
+        gap: var(--space-s);
+    }
+
+    &__examples {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-xs);
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+        gap: var(--space-s);
+    }
+}

@@ -39,4 +39,6 @@ DOM取得は `qs(selector, root)`・`qsa(selector, root)` を使います。依�
 - 配色・余白・文字・サイズの一覧と変更例は [Foundation設計ガイド](src/assets/scss/foundation/README.md) を参照してください。
 - ページは `layout/app-shell` に `shellId`、`app`、`navigation`、`title` を渡し、本文をパーシャルブロックで指定します。説明が必要なページは `description` を渡します。共通ヘッダーとページヘッダーの操作は `headerActionsPartial` または `pageActionsPartial` に、登録済みのパーシャル名を指定します。ページ単位で最大幅が必要なら本文の親要素に設定します。
 
-フォーム・データ連携・UIカタログの工程は [開発工程](docs/05_tasks.md) を参照してください。
+ボタン・カード・KPIカード・バッジは開発サーバーの `/ui-catalog/` で確認できます。通常ビルドの入口は業務画面3つです。引数と使用例は [基本UIの使い方](docs/06_basic_ui.md) を参照してください。
+
+フォーム・データ連携・正式なUIカタログの工程は [開発工程](docs/05_tasks.md) を参照してください。

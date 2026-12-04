@@ -1,0 +1,13 @@
+.l-dashboard {
+    &__metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+        gap: var(--space-r);
+    }
+
+    &__statuses {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2xs);
+    }
+}
