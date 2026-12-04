@@ -1,3 +1,4 @@
+import { initFormDemo } from '../assets/js/form-demo.js';
 import '../assets/scss/pages/_ui-catalog.scss';
 
 const catalog = document.querySelector('[data-ui-catalog]');
@@ -20,3 +21,5 @@ catalog.addEventListener('click', (event) => {
         ? '操作結果を消去しました。'
         : `「${button.querySelector('[data-ui-button-label]')?.textContent.trim() || button.getAttribute('aria-label')}」を実行しました。`;
 });
+
+document.querySelectorAll('[data-form-demo]').forEach(initFormDemo);

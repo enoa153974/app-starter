@@ -1,0 +1,9 @@
+<fieldset class="c-form__group c-form__fieldset" id="{{id}}-field" data-form-group{{#if (formTrue disabled)}} disabled{{/if}}>
+    <legend class="c-form__label">{{label}}{{> components/form/requirement required=(formRadioRequired type required) optional=optional}}</legend>
+    <div class="{{#if (formTrue horizontal)}}l-cluster l-cluster--sm{{else}}l-stack l-stack--xs{{/if}}">
+        {{#each options}}
+        {{> components/form/choice id=(formOptionId ../id @index) name=../name label=label type=../type value=value checked=checked disabled=disabled required=(formChoiceRequired ../type ../required required) groupId=../id help=../help error=../error describedBy=../describedBy}}
+        {{/each}}
+    </div>
+    {{> components/form/field-messages id=id help=help error=error}}
+</fieldset>

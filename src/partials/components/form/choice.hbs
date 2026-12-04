@@ -1,0 +1,7 @@
+<label class="c-form__choice" for="{{id}}">
+    <input class="c-form__choice-control" type="{{formChoiceType type}}" data-form-control id="{{id}}" name="{{name}}"
+        {{#if (formSwitch type)}}role="switch"{{/if}}{{#if (formValue value)}} value="{{value}}"{{/if}}{{#if (formTrue required)}} required{{/if}}{{#if (formTrue disabled)}} disabled{{/if}}{{#if (formTrue checked)}} checked{{/if}}
+        {{#with (formDescription (formMessageId groupId id) help error describedBy)}} aria-describedby="{{this}}"{{/with}}{{#if error}} aria-invalid="true"{{/if}}>
+    {{#if (formSwitch type)}}<span class="c-form__switch-track" aria-hidden="true"></span>{{/if}}
+    <span>{{label}}{{#unless groupId}}{{> components/form/requirement required=required optional=optional}}{{/unless}}</span>
+</label>

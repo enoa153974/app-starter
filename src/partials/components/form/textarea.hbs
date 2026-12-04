@@ -1,0 +1,3 @@
+<textarea class="c-form__control" data-form-control id="{{id}}" name="{{name}}"
+    {{#if (formValue placeholder)}} placeholder="{{placeholder}}"{{/if}}{{#if (formValue autocomplete)}} autocomplete="{{autocomplete}}"{{/if}}{{#if (formValue minlength)}} minlength="{{minlength}}"{{/if}}{{#if (formValue maxlength)}} maxlength="{{maxlength}}"{{/if}}{{#if (formValue rows)}} rows="{{rows}}"{{/if}}{{#if (formValue inputmode)}} inputmode="{{inputmode}}"{{/if}}{{#if (formTrue required)}} required{{/if}}{{#if (formTrue disabled)}} disabled{{/if}}{{#if (formTrue readonly)}} readonly{{/if}}
+    {{#with (formDescription id help error describedBy)}} aria-describedby="{{this}}"{{/with}}{{#if error}} aria-invalid="true"{{/if}}>{{#if (formValue value)}}{{value}}{{/if}}</textarea>

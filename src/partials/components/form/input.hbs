@@ -1,0 +1,8 @@
+{{#with (formInput type)}}
+<input class="c-form__control" data-form-control type="{{type}}" id="{{../id}}" name="{{../name}}"
+    {{#if (formValue ../value)}} value="{{../value}}"{{/if}}{{#if (formValue ../autocomplete)}} autocomplete="{{../autocomplete}}"{{/if}}{{#if (formTrue ../required)}} required{{/if}}{{#if (formTrue ../disabled)}} disabled{{/if}}{{#if (formTrue ../readonly)}} readonly{{/if}}
+    {{#if textEntry}}{{#if (formValue ../placeholder)}} placeholder="{{../placeholder}}"{{/if}}{{#if (formValue ../inputmode)}} inputmode="{{../inputmode}}"{{/if}}{{/if}}
+    {{#if text}}{{#if (formValue ../minlength)}} minlength="{{../minlength}}"{{/if}}{{#if (formValue ../maxlength)}} maxlength="{{../maxlength}}"{{/if}}{{#if (formValue ../pattern)}} pattern="{{../pattern}}"{{/if}}{{/if}}
+    {{#if range}}{{#if (formValue ../min)}} min="{{../min}}"{{/if}}{{#if (formValue ../max)}} max="{{../max}}"{{/if}}{{#if (formValue ../step)}} step="{{../step}}"{{/if}}{{/if}}
+    {{#with (formDescription ../id ../help ../error ../describedBy)}} aria-describedby="{{this}}"{{/with}}{{#if ../error}} aria-invalid="true"{{/if}}>
+{{/with}}

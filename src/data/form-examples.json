@@ -1,0 +1,68 @@
+{
+  "edit": {
+    "status": [
+      {
+        "value": "",
+        "label": "選択してください"
+      },
+      {
+        "value": "pending",
+        "label": "確認待ち"
+      },
+      {
+        "value": "complete",
+        "label": "完了"
+      }
+    ],
+    "category": [
+      {
+        "value": "general",
+        "label": "一般"
+      },
+      {
+        "value": "other",
+        "label": "その他"
+      }
+    ]
+  },
+  "catalog": {
+    "status": [
+      {
+        "value": "",
+        "label": "選択してください",
+        "selected": false
+      },
+      {
+        "value": "pending",
+        "label": "確認待ち"
+      },
+      {
+        "value": "archived",
+        "label": "アーカイブ",
+        "disabled": true
+      }
+    ],
+    "flags": [
+      {
+        "value": "one",
+        "label": "項目A",
+        "checked": true
+      },
+      {
+        "value": "two",
+        "label": "項目B",
+        "checked": false
+      }
+    ],
+    "modes": [
+      {
+        "value": "standard",
+        "label": "標準"
+      },
+      {
+        "value": "detailed",
+        "label": "詳細"
+      }
+    ]
+  }
+}

@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import handlebars from 'vite-plugin-handlebars';
 import app from './src/data/app.json';
+import formExamples from './src/data/form-examples.json';
 import navigation from './src/data/navigation.json';
 
 const root = fileURLToPath(new URL('./src/', import.meta.url));
@@ -24,6 +25,24 @@ function buttonClasses(variant, size, fullWidth, label) {
     return classes.join(' ');
 }
 
+function formInput(requestedType) {
+    const textTypes = ['text', 'email', 'tel', 'url', 'password'];
+    const rangeTypes = ['number', 'date', 'time'];
+    const type = [...textTypes, ...rangeTypes].includes(requestedType) ? requestedType : 'text';
+    return { type, text: textTypes.includes(type), range: rangeTypes.includes(type), textEntry: !['date', 'time'].includes(type) };
+}
+
+function formDescription(id, help, error, describedBy) {
+    const references = typeof describedBy === 'string' ? describedBy.trim().split(/\s+/).filter(Boolean) : [];
+    if (help) references.push(`${id}-help`);
+    if (error) references.push(`${id}-error`);
+    return [...new Set(references)].join(' ');
+}
+
+function formValue(value) {
+    return value !== undefined && value !== null;
+}
+
 if (app.logo !== null && (
     typeof app.logo !== 'string' ||
     !/^\/(?:[\w-]+\/)*[\w.-]+\.(?:svg|png|jpe?g|webp|avif)$/i.test(app.logo) ||
@@ -39,6 +58,8 @@ function pageContext(pagePath) {
 
     return {
         app,
+        formExample: current === 'records/edit/index.html' ? formExamples.edit
+            : current === 'ui-catalog/index.html' ? formExamples.catalog : undefined,
         navigation: navigation.map((item) => {
             const relative = posix.relative(directory, posix.dirname(item.path));
             return {
@@ -66,6 +87,20 @@ export default defineConfig({
                 buttonClasses,
                 buttonDisabled: (disabled, loading) => Boolean(disabled || loading),
                 buttonType: (type) => ['submit', 'reset'].includes(type) ? type : 'button',
+                formInput,
+                formDescription,
+                formValue,
+                formTrue: (value) => value === true,
+                formSelected: (value, initial, selected) => formValue(initial)
+                    ? formValue(value) && String(value) === String(initial)
+                    : selected === true,
+                formOptionId: (id, index) => `${id}-option-${index + 1}`,
+                formMessageId: (groupId, id) => groupId || id,
+                formChoiceType: (type) => type === 'radio' ? 'radio' : 'checkbox',
+                formSwitch: (type) => type === 'switch',
+                formRadioRequired: (type, required) => type === 'radio' && required === true,
+                formChoiceRequired: (type, groupRequired, optionRequired) => optionRequired === true
+                    || (type === 'radio' && groupRequired === true),
             },
         }),
     ],

@@ -1,0 +1,6 @@
+<select class="c-form__control" data-form-control id="{{id}}" name="{{name}}"
+    {{#if (formValue autocomplete)}} autocomplete="{{autocomplete}}"{{/if}}{{#if (formTrue required)}} required{{/if}}{{#if (formTrue disabled)}} disabled{{/if}}{{#with (formDescription id help error describedBy)}} aria-describedby="{{this}}"{{/with}}{{#if error}} aria-invalid="true"{{/if}}>
+    {{#each options}}
+    <option value="{{value}}"{{#if (formSelected value ../value selected)}} selected{{/if}}{{#if (formTrue disabled)}} disabled{{/if}}>{{label}}</option>
+    {{/each}}
+</select>

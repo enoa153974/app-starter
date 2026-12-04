@@ -68,6 +68,88 @@
             {{> ui/badge label="エラー" variant="danger"}}
         </div>
     </section>
+    <section class="l-ui-catalog__section" aria-labelledby="catalog-form-title">
+        <h2 class="c-card__title" id="catalog-form-title">フォーム・入力</h2>
+        {{#> ui/card}}
+        {{#> components/form/form demo=true}}
+        <fieldset class="c-form__fieldset l-stack l-stack--sm" data-form-demo-fields disabled>
+            <legend class="c-form__label">基本入力と選択</legend>
+            <div class="grid grid--2 grid--gap-s">
+                {{#> components/form/form-group id="catalog-main-text" label="テキスト" required=true help="2〜30文字で入力してください。"}}
+                {{> components/form/input id="catalog-main-text" name="text" value="" placeholder="入力例" required=true help="2〜30文字で入力してください。" minlength=2 maxlength=30}}
+            {{/components/form/form-group}}
+                {{#> components/form/form-group id="catalog-main-number" label="数値"}}
+                {{> components/form/input id="catalog-main-number" name="number" type="number" value=0 min=0 max=100 step=1 inputmode="numeric"}}
+            {{/components/form/form-group}}
+                {{#> components/form/form-group id="catalog-main-email" label="メールアドレス"}}
+                {{> components/form/input id="catalog-main-email" name="email" type="email" placeholder="sample@example.test" autocomplete="email"}}
+            {{/components/form/form-group}}
+                {{#> components/form/form-group id="catalog-main-tel" label="電話番号" help="数字10〜11桁で入力してください。"}}
+                {{> components/form/input id="catalog-main-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9]{10,11}" help="数字10〜11桁で入力してください。"}}
+            {{/components/form/form-group}}
+                {{#> components/form/form-group id="catalog-main-url" label="URL"}}
+                {{> components/form/input id="catalog-main-url" name="url" type="url" placeholder="https://example.test/"}}
+            {{/components/form/form-group}}
+                {{#> components/form/form-group id="catalog-main-password" label="パスワード"}}
+                {{> components/form/input id="catalog-main-password" name="password" type="password" autocomplete="new-password" minlength=8}}
+            {{/components/form/form-group}}
+                {{#> components/form/form-group id="catalog-main-date" label="日付" optional=true}}
+                {{> components/form/input id="catalog-main-date" name="date" type="date" value="2026-12-05"}}
+            {{/components/form/form-group}}
+                {{#> components/form/form-group id="catalog-main-time" label="時刻"}}
+                {{> components/form/input id="catalog-main-time" name="time" type="time" value="09:00" step=60}}
+            {{/components/form/form-group}}
+                {{#> components/form/form-group id="catalog-main-notes" label="テキストエリア" optional=true}}
+                {{> components/form/textarea id="catalog-main-notes" name="notes" rows=3}}
+            {{/components/form/form-group}}
+                {{#> components/form/form-group id="catalog-main-status" label="セレクトボックス"}}
+                {{> components/form/select id="catalog-main-status" name="status" options=formExample.status value="pending"}}
+            {{/components/form/form-group}}
+            </div>
+            {{> components/form/choice-group id="catalog-main-flags" name="flags" label="チェックボックスグループ" options=formExample.flags type="checkbox" horizontal=true}}
+            {{> components/form/choice-group id="catalog-main-mode" name="mode" label="ラジオボタングループ" options=formExample.modes type="radio" required=true help="いずれかを選択してください。"}}
+            {{#> components/form/form-group id="catalog-main-switch"}}
+                {{> components/form/choice id="catalog-main-switch" name="switch" type="switch" checked=true value="enabled" label="トグルスイッチ" optional=false}}
+            {{/components/form/form-group}}
+            <div class="l-cluster l-cluster--sm">
+                {{> ui/button label="入力内容を確認" variant="primary" type="submit"}}
+                {{> ui/button label="リセット" variant="outline" type="reset"}}
+            </div>
+        </fieldset>
+        <p class="c-form__help" role="status" data-form-demo-status></p>
+        {{/components/form/form}}
+        {{/ui/card}}
+        {{#> ui/card}}
+        {{#> components/form/form demo=true}}
+        <fieldset class="c-form__fieldset l-stack l-stack--sm" data-form-demo-fields disabled>
+            <legend class="c-form__label">独立したフォームと入力状態</legend>
+            {{#> components/form/form-group id="catalog-state-email" label="初期エラー" required=true help="修正するとエラーが解除されます。" error="メールアドレスの形式を確認してください。"}}
+                {{> components/form/input id="catalog-state-email" name="email" type="email" value="sample" required=true help="修正するとエラーが解除されます。" error="メールアドレスの形式を確認してください。"}}
+            {{/components/form/form-group}}
+            {{#> components/form/form-group id="catalog-state-disabled" label="無効"}}
+                {{> components/form/input id="catalog-state-disabled" name="disabledValue" disabled=true value="送信値に含まれません"}}
+            {{/components/form/form-group}}
+            {{#> components/form/form-group id="catalog-state-readonly" label="読み取り専用"}}
+                {{> components/form/input id="catalog-state-readonly" name="readonlyValue" readonly=true value="送信値に含まれます"}}
+            {{/components/form/form-group}}
+            {{#> components/form/form-group id="catalog-state-check"}}
+                {{> components/form/choice id="catalog-state-check" name="check" type="checkbox" checked=true label="単独チェックボックス" optional=false}}
+            {{/components/form/form-group}}
+            {{#> components/form/form-group id="catalog-state-radio"}}
+                {{> components/form/choice id="catalog-state-radio" name="radio" type="radio" checked=false label="単独ラジオボタン" optional=false}}
+            {{/components/form/form-group}}
+            {{#> components/form/form-group id="catalog-state-switch"}}
+                {{> components/form/choice id="catalog-state-switch" name="switch" type="switch" disabled=true checked=true label="無効なトグル" optional=false}}
+            {{/components/form/form-group}}
+            <div class="l-cluster l-cluster--sm">
+                {{> ui/button label="入力内容を確認" variant="primary" type="submit"}}
+                {{> ui/button label="リセット" variant="outline" type="reset"}}
+            </div>
+        </fieldset>
+        <p class="c-form__help" role="status" data-form-demo-status></p>
+        {{/components/form/form}}
+        {{/ui/card}}
+    </section>
     {{/layout/app-shell}}
     <script type="module" src="/main.js"></script>
     <script type="module" src="./catalog.js"></script>

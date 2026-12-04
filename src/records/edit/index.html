@@ -5,7 +5,41 @@
 </head>
 <body>
     {{#> layout/app-shell shellId="app" app=app navigation=navigation title="詳細／編集"}}
+
+    {{#> components/form/form demo=true}}
+    <fieldset class="c-form__fieldset l-stack l-stack--sm" data-form-demo-fields disabled>
+        <legend class="c-form__label">サンプルデータ</legend>
+        <p>入力内容を確認する見本です。保存や送信は行いません。</p>
+        <div class="grid grid--2 grid--gap-s">
+            {{#> components/form/form-group id="edit-name" label="名称" required=true}}
+                {{> components/form/input id="edit-name" name="name" value="サンプルデータ A" required=true maxlength=60}}
+            {{/components/form/form-group}}
+            {{#> components/form/form-group id="edit-status" label="ステータス" required=true}}
+                {{> components/form/select id="edit-status" name="status" value="pending" options=formExample.status required=true}}
+            {{/components/form/form-group}}
+            {{#> components/form/form-group id="edit-date" label="日付" optional=true}}
+                {{> components/form/input id="edit-date" name="date" type="date" value="2026-12-05"}}
+            {{/components/form/form-group}}
+            {{#> components/form/form-group id="edit-category" label="分類" optional=true}}
+                {{> components/form/select id="edit-category" name="category" value="general" options=formExample.category}}
+            {{/components/form/form-group}}
+        </div>
+        {{#> components/form/form-group id="edit-notes" label="備考" optional=true}}
+                {{> components/form/textarea id="edit-notes" name="notes" value="" rows=4 maxlength=200}}
+            {{/components/form/form-group}}
+        {{#> components/form/form-group id="edit-active"}}
+                {{> components/form/choice id="edit-active" name="active" type="switch" checked=true value="active" label="有効" optional=false}}
+            {{/components/form/form-group}}
+        <div class="l-cluster l-cluster--sm">
+            {{> ui/button label="入力内容を確認" variant="primary" type="submit"}}
+            {{> ui/button label="入力をリセット" variant="outline" type="reset"}}
+            {{> ui/button label="データ一覧に戻る" variant="ghost" href="../"}}
+        </div>
+    </fieldset>
+    <p class="c-form__help" role="status" data-form-demo-status></p>
+    {{/components/form/form}}
     {{/layout/app-shell}}
     <script type="module" src="/main.js"></script>
+    <script type="module" src="/assets/js/pages/record-edit.js"></script>
 </body>
 </html>
