@@ -1,0 +1,20 @@
+<div class="c-data-list l-stack l-stack--sm" data-record-list="{{sample}}">
+    {{#> components/list/filters}}
+        {{#> components/form/form-group id=keywordId label="キーワード"}}
+            {{> components/form/input id=keywordId name="keyword" value=keyword placeholder="名称で検索"}}
+        {{/components/form/form-group}}
+        {{#> components/form/form-group id=statusId label="ステータス"}}
+            {{> components/form/select id=statusId name="status" options=statuses value=""}}
+        {{/components/form/form-group}}
+    {{/components/list/filters}}
+    <div class="c-data-list__toolbar l-cluster l-cluster--between l-cluster--sm">
+        <p class="c-data-list__summary" role="status" data-list-summary>{{summary}}</p>
+        <div data-list-size>
+            {{#> components/form/form-group id=sizeId label="表示件数"}}
+                {{> components/form/select id=sizeId name="pageSize" options=pageSizes value=pageSize disabled=true}}
+            {{/components/form/form-group}}
+        </div>
+    </div>
+    {{> components/list/table id=id caption=caption columns=columns rows=rows rowTemplate=rowTemplate emptyMessage=emptyMessage actionHref=actionHref actionLabel="編集見本を開く"}}
+    {{> ui/pagination items=items previousDisabled=previousDisabled nextDisabled=nextDisabled}}
+</div>

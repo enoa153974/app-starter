@@ -1,0 +1,63 @@
+.c-table-scroll {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.c-table {
+    inline-size: 100%;
+    background: var(--color-surface);
+    color: var(--text-color);
+
+    caption {
+        padding: var(--space-xs) var(--space-s);
+        background: var(--color-surface);
+        font-weight: var(--font-weight-semibold);
+        text-align: start;
+    }
+
+    th,
+    td {
+        padding: var(--space-xs) var(--space-s);
+        border-block-start: 1px solid var(--color-border);
+        text-align: start;
+        overflow-wrap: anywhere;
+    }
+
+    th {
+        background: var(--bg-color);
+        white-space: nowrap;
+    }
+
+    .c-table__number {
+        text-align: end;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__sort {
+        color: var(--main-color);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    time {
+        white-space: nowrap;
+    }
+
+    &__empty {
+        color: var(--color-text-muted);
+    }
+}
+
+.c-data-list {
+    min-inline-size: 0;
+
+    &__toolbar {
+        min-inline-size: 0;
+    }
+
+    &__summary {
+        color: var(--color-text-muted);
+    }
+}

@@ -1,0 +1,10 @@
+{{#> components/form/form}}
+    <fieldset class="c-form__fieldset" data-list-fields disabled>
+        <legend class="u-visually-hidden">検索条件</legend>
+        <div class="l-cluster l-cluster--sm l-cluster--end">
+            {{> @partial-block}}
+            {{> ui/button label="検索" type="submit" variant="primary"}}
+            {{> ui/button label="条件をクリア" type="reset" variant="outline"}}
+        </div>
+    </fieldset>
+{{/components/form/form}}

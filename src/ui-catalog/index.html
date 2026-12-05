@@ -150,6 +150,15 @@
         {{/components/form/form}}
         {{/ui/card}}
     </section>
+    <section class="l-ui-catalog__section" aria-labelledby="catalog-list-title">
+        <h2 class="c-card__title" id="catalog-list-title">データ一覧</h2>
+        <div class="l-ui-catalog__narrow">
+            {{> components/list/table id=basicList.id caption=basicList.caption columns=basicList.columns rows=basicList.rows}}
+        </div>
+        {{#each catalogLists}}
+        {{> components/list/records-list this}}
+        {{/each}}
+    </section>
     {{/layout/app-shell}}
     <script type="module" src="/main.js"></script>
     <script type="module" src="./catalog.js"></script>

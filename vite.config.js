@@ -6,6 +6,9 @@ import handlebars from 'vite-plugin-handlebars';
 import app from './src/data/app.json';
 import formExamples from './src/data/form-examples.json';
 import navigation from './src/data/navigation.json';
+import recordsSample from './src/data/records-sample.json';
+import { columns, defaultState, listRecords, pageSizes, sampleList, statuses } from './src/assets/js/features/records/list.js';
+import { listSummary, paginationItems } from './src/assets/js/ui/data-list.js';
 
 const root = fileURLToPath(new URL('./src/', import.meta.url));
 
@@ -51,6 +54,22 @@ if (app.logo !== null && (
     throw new Error('src/data/app.json: logo must be null or an image path under src/public/.');
 }
 
+function recordsView(id, caption, sample, actionHref) {
+    const { records, state } = sampleList(recordsSample, sample);
+    const result = listRecords(records, state);
+    return {
+        id, caption, sample, actionHref, keyword: state.keyword, columns, statuses, pageSizes,
+        keywordId: `${id}-keyword`, statusId: `${id}-status`, sizeId: `${id}-size`, pageSize: defaultState.pageSize,
+        rows: result.rows,
+        rowTemplate: columns.map((column) => ({ ...column, dateValue: column.date ? '2000-01-01' : undefined })),
+        summary: listSummary(result),
+        items: paginationItems(result.page, result.pages),
+        previousDisabled: true,
+        nextDisabled: result.pages <= 1,
+        emptyMessage: result.total ? '検索条件に一致するデータがありません。' : 'データがありません。',
+    };
+}
+
 function pageContext(pagePath) {
     const page = pagePath.endsWith('/') ? `${pagePath}index.html` : pagePath;
     const current = page.replace(/^\//, '');
@@ -58,6 +77,23 @@ function pageContext(pagePath) {
 
     return {
         app,
+        listView: current === 'records/index.html'
+            ? recordsView('records-list', 'データ一覧のサンプル', 'full', './edit/') : undefined,
+        ...(current === 'ui-catalog/index.html' && {
+            basicList: {
+                id: 'catalog-basic-list',
+                caption: '基本テーブルと横スクロール',
+                columns: columns.slice(0, 5).map((column) => ({ ...column, sortType: undefined })),
+                rows: listRecords(recordsSample, defaultState).rows.slice(0, 3)
+                    .map(({ cells }) => ({ cells: cells.slice(0, 5) })),
+            },
+            catalogLists: [
+                recordsView('catalog-list-full', '検索・ソート・複数ページ', 'full', '../records/edit/'),
+                recordsView('catalog-list-single', '1件の一覧', 'single', '../records/edit/'),
+                recordsView('catalog-list-empty', '元データ0件', 'empty', '../records/edit/'),
+                recordsView('catalog-list-miss', '検索結果0件', 'miss', '../records/edit/'),
+            ],
+        }),
         formExample: current === 'records/edit/index.html' ? formExamples.edit
             : current === 'ui-catalog/index.html' ? formExamples.catalog : undefined,
         navigation: navigation.map((item) => {

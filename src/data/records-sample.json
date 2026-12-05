@@ -1,0 +1,338 @@
+[
+  {
+    "id": "sample-1",
+    "name": "サンプルデータ A",
+    "status": "pending",
+    "date": "2026-12-05",
+    "category": "general",
+    "quantity": 0
+  },
+  {
+    "id": "sample-2",
+    "name": "長い名称の表示確認用サンプルデータABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+    "status": "complete",
+    "date": "2026-12-02",
+    "category": "other",
+    "quantity": 7
+  },
+  {
+    "id": "sample-3",
+    "name": "サンプルデータ 03",
+    "status": "pending",
+    "date": "2026-12-03",
+    "category": "general",
+    "quantity": 14
+  },
+  {
+    "id": "sample-4",
+    "name": "サンプルデータ 04",
+    "status": "pending",
+    "date": "2026-12-04",
+    "category": "other",
+    "quantity": 21
+  },
+  {
+    "id": "sample-5",
+    "name": "サンプルデータ 05",
+    "status": "complete",
+    "date": "",
+    "category": "general",
+    "quantity": 28
+  },
+  {
+    "id": "sample-6",
+    "name": "サンプルデータ 06",
+    "status": "pending",
+    "date": "2026-12-06",
+    "category": "other",
+    "quantity": null
+  },
+  {
+    "id": "sample-7",
+    "name": "サンプルデータ 07",
+    "status": "pending",
+    "date": "2026-12-07",
+    "category": "general",
+    "quantity": 42
+  },
+  {
+    "id": "sample-8",
+    "name": "サンプルデータ 08",
+    "status": "complete",
+    "date": "2026-12-08",
+    "category": "other",
+    "quantity": 49
+  },
+  {
+    "id": "sample-9",
+    "name": "サンプルデータ 09",
+    "status": "pending",
+    "date": "2026-12-09",
+    "category": "general",
+    "quantity": 5
+  },
+  {
+    "id": "sample-10",
+    "name": "サンプルデータ 10",
+    "status": "pending",
+    "date": "2026-12-10",
+    "category": "other",
+    "quantity": 12
+  },
+  {
+    "id": "sample-11",
+    "name": "サンプルデータ 11",
+    "status": "complete",
+    "date": "2026-12-11",
+    "category": "general",
+    "quantity": 19
+  },
+  {
+    "id": "sample-12",
+    "name": "サンプルデータ 12",
+    "status": "pending",
+    "date": "2026-12-12",
+    "category": "other",
+    "quantity": 26
+  },
+  {
+    "id": "sample-13",
+    "name": "サンプルデータ 13",
+    "status": "pending",
+    "date": "2026-12-13",
+    "category": "general",
+    "quantity": 33
+  },
+  {
+    "id": "sample-14",
+    "name": "サンプルデータ 14",
+    "status": "complete",
+    "date": "2026-12-14",
+    "category": "other",
+    "quantity": 40
+  },
+  {
+    "id": "sample-15",
+    "name": "サンプルデータ 15",
+    "status": "pending",
+    "date": "2026-12-15",
+    "category": "general",
+    "quantity": 47
+  },
+  {
+    "id": "sample-16",
+    "name": "サンプルデータ 16",
+    "status": "pending",
+    "date": "2026-12-16",
+    "category": "other",
+    "quantity": 3
+  },
+  {
+    "id": "sample-17",
+    "name": "サンプルデータ 17",
+    "status": "complete",
+    "date": "2026-12-17",
+    "category": "general",
+    "quantity": 10
+  },
+  {
+    "id": "sample-18",
+    "name": "サンプルデータ 18",
+    "status": "pending",
+    "date": "2026-12-18",
+    "category": "other",
+    "quantity": 17
+  },
+  {
+    "id": "sample-19",
+    "name": "サンプルデータ 19",
+    "status": "pending",
+    "date": "2026-12-19",
+    "category": "general",
+    "quantity": 24
+  },
+  {
+    "id": "sample-20",
+    "name": "サンプルデータ 20",
+    "status": "complete",
+    "date": "2026-12-20",
+    "category": "other",
+    "quantity": 31
+  },
+  {
+    "id": "sample-21",
+    "name": "サンプルデータ 21",
+    "status": "pending",
+    "date": "2026-12-21",
+    "category": "general",
+    "quantity": 38
+  },
+  {
+    "id": "sample-22",
+    "name": "サンプルデータ 22",
+    "status": "pending",
+    "date": "2026-12-22",
+    "category": "other",
+    "quantity": 45
+  },
+  {
+    "id": "sample-23",
+    "name": "サンプルデータ 23",
+    "status": "complete",
+    "date": "2026-12-23",
+    "category": "general",
+    "quantity": 1
+  },
+  {
+    "id": "sample-24",
+    "name": "サンプルデータ 24",
+    "status": "pending",
+    "date": "2026-12-24",
+    "category": "other",
+    "quantity": 8
+  },
+  {
+    "id": "sample-25",
+    "name": "サンプルデータ 25",
+    "status": "pending",
+    "date": "2026-12-25",
+    "category": "general",
+    "quantity": 15
+  },
+  {
+    "id": "sample-26",
+    "name": "サンプルデータ 26",
+    "status": "complete",
+    "date": "2026-12-26",
+    "category": "other",
+    "quantity": 22
+  },
+  {
+    "id": "sample-27",
+    "name": "サンプルデータ 27",
+    "status": "pending",
+    "date": "2026-12-27",
+    "category": "general",
+    "quantity": 29
+  },
+  {
+    "id": "sample-28",
+    "name": "サンプルデータ 28",
+    "status": "pending",
+    "date": "2026-12-28",
+    "category": "other",
+    "quantity": 36
+  },
+  {
+    "id": "sample-29",
+    "name": "サンプルデータ 29",
+    "status": "complete",
+    "date": "2026-12-01",
+    "category": "general",
+    "quantity": 43
+  },
+  {
+    "id": "sample-30",
+    "name": "サンプルデータ 30",
+    "status": "pending",
+    "date": "2026-12-02",
+    "category": "other",
+    "quantity": 50
+  },
+  {
+    "id": "sample-31",
+    "name": "サンプルデータ 31",
+    "status": "pending",
+    "date": "2026-12-03",
+    "category": "general",
+    "quantity": 6
+  },
+  {
+    "id": "sample-32",
+    "name": "サンプルデータ 32",
+    "status": "complete",
+    "date": "2026-12-04",
+    "category": "other",
+    "quantity": 13
+  },
+  {
+    "id": "sample-33",
+    "name": "サンプルデータ 33",
+    "status": "pending",
+    "date": "2026-12-05",
+    "category": "general",
+    "quantity": 20
+  },
+  {
+    "id": "sample-34",
+    "name": "サンプルデータ 34",
+    "status": "pending",
+    "date": "2026-12-06",
+    "category": "other",
+    "quantity": 27
+  },
+  {
+    "id": "sample-35",
+    "name": "サンプルデータ 35",
+    "status": "complete",
+    "date": "2026-12-07",
+    "category": "general",
+    "quantity": 34
+  },
+  {
+    "id": "sample-36",
+    "name": "サンプルデータ 36",
+    "status": "pending",
+    "date": "2026-12-08",
+    "category": "other",
+    "quantity": 41
+  },
+  {
+    "id": "sample-37",
+    "name": "サンプルデータ 37",
+    "status": "pending",
+    "date": "2026-12-09",
+    "category": "general",
+    "quantity": 48
+  },
+  {
+    "id": "sample-38",
+    "name": "サンプルデータ 38",
+    "status": "complete",
+    "date": "2026-12-10",
+    "category": "other",
+    "quantity": 4
+  },
+  {
+    "id": "sample-39",
+    "name": "サンプルデータ 39",
+    "status": "pending",
+    "date": "2026-12-11",
+    "category": "general",
+    "quantity": 11
+  },
+  {
+    "id": "sample-40",
+    "name": "サンプルデータ 40",
+    "status": "pending",
+    "date": "2026-12-12",
+    "category": "other",
+    "quantity": 18
+  },
+  {
+    "id": "sample-41",
+    "name": "サンプルデータ 41",
+    "status": "complete",
+    "date": "2026-12-13",
+    "category": "general",
+    "quantity": 25
+  },
+  {
+    "id": "sample-42",
+    "name": "サンプルデータ 42",
+    "status": "pending",
+    "date": "2026-12-14",
+    "category": "other",
+    "quantity": 32
+  }
+]

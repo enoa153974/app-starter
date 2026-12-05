@@ -1,0 +1,28 @@
+<div class="c-table-scroll" tabindex="0" role="region" aria-labelledby="{{id}}-caption">
+    <table class="c-table">
+        <caption id="{{id}}-caption">{{caption}}</caption>
+        <thead>
+            <tr>
+                {{#each columns}}
+                <th scope="col"{{#if numeric}} class="c-table__number"{{/if}}{{#if direction}} aria-sort="{{direction}}"{{/if}}>
+                    {{#if sortType}}
+                    <button class="c-table__sort" type="button" data-list-sort="{{key}}">
+                        {{label}} <span data-list-sort-indicator aria-hidden="true">↕</span>
+                    </button>
+                    {{else}}{{label}}{{/if}}
+                </th>
+                {{/each}}
+            </tr>
+        </thead>
+        <tbody data-list-body>
+            {{#each rows}}
+            {{> components/list/table-row cells=cells actionHref=../actionHref actionLabel=../actionLabel actionPartial=../actionPartial}}
+            {{else}}
+            <tr><td class="c-table__empty" colspan="{{columns.length}}">{{emptyMessage}}</td></tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>
+{{#if rowTemplate}}
+<template data-list-row-template>{{> components/list/table-row cells=rowTemplate actionHref=actionHref actionLabel=actionLabel actionPartial=actionPartial}}</template>
+{{/if}}

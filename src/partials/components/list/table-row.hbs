@@ -1,0 +1,19 @@
+<tr>
+    {{#each cells}}
+    <td{{#if numeric}} class="c-table__number"{{/if}}>
+        {{#if action}}
+        {{#if ../actionPartial}}
+        {{> (lookup .. "actionPartial")}}
+        {{else}}
+        {{> ui/button label=../actionLabel href=../actionHref variant="outline" size="small"}}
+        {{/if}}
+        {{else if badge}}
+        {{> ui/badge label=text variant=tone}}
+        {{else if date}}
+        {{#if dateValue}}<time datetime="{{dateValue}}" data-list-cell>{{text}}</time>{{else}}<span data-list-cell>{{text}}</span>{{/if}}
+        {{else}}
+        <span data-list-cell>{{text}}</span>
+        {{/if}}
+    </td>
+    {{/each}}
+</tr>

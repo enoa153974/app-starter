@@ -1,4 +1,8 @@
 .l-ui-catalog {
+    &__narrow {
+        max-inline-size: 24rem;
+    }
+
     &__section {
         display: grid;
         gap: var(--space-s);

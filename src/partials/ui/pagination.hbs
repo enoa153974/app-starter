@@ -1,34 +1,15 @@
-{{!--
-使い方
-{{> ui/pagination
-class=""
-}}
-
---}}
-<nav class="pagination {{class}}">
-
-    <a href="#" class="pagination__prev">←</a>
-
-    <ul class="pagination__list">
-
-        <li class="pagination__item">
-            <a href="#">1</a>
+<nav class="c-pagination" aria-label="ページ移動" data-list-pagination>
+    <button class="c-button c-button--outline" type="button" data-list-step="-1"{{#if previousDisabled}} disabled{{/if}}>前へ</button>
+    <ul class="c-pagination__list" data-list-pages>
+        {{#each items}}
+        <li>
+            {{#if gap}}
+            <span aria-hidden="true">…</span>
+            {{else}}
+            <button class="c-button c-button--outline" type="button" data-list-page="{{page}}" aria-label="{{page}}ページ"{{#if current}} aria-current="page"{{/if}}>{{page}}</button>
+            {{/if}}
         </li>
-
-        <li class="pagination__item is-active">
-            <span>2</span>
-        </li>
-
-        <li class="pagination__item">
-            <a href="#">3</a>
-        </li>
-
-        <li class="pagination__item">
-            <a href="#">4</a>
-        </li>
-
+        {{/each}}
     </ul>
-
-    <a href="#" class="pagination__next">→</a>
-
+    <button class="c-button c-button--outline" type="button" data-list-step="1"{{#if nextDisabled}} disabled{{/if}}>次へ</button>
 </nav>
