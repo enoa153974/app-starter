@@ -9,8 +9,12 @@
     <div data-record-edit>
     <div data-edit-loading role="status">{{> ui/state variant="loading" title="編集対象を確認しています。"}}</div>
     <div data-edit-missing hidden>{{> ui/state variant="empty" title="データ一覧から編集対象を選んでください。"}}</div>
-    <div data-edit-error role="status" hidden>{{> ui/state variant="error" title="レコードを取得できませんでした。"}}</div>
+    <div data-edit-error hidden>
+        <div role="status">{{> ui/state variant="error" title="レコードを取得できませんでした。"}}</div>
+        <span data-edit-retry>{{> ui/button label="レコードを再取得" type="button" variant="outline"}}</span>
+    </div>
     <div data-edit-form hidden>
+    <p data-edit-dirty>未保存の変更はありません</p>
     {{#> components/form/form}}
     <fieldset class="c-form__fieldset l-stack l-stack--sm" data-edit-fields disabled>
         <legend class="c-form__label">レコード情報</legend>
@@ -35,7 +39,7 @@
                 {{> components/form/choice id="edit-active" name="active" type="switch" value="active" label="有効" optional=false}}
             {{/components/form/form-group}}
         <div class="l-cluster l-cluster--sm">
-            {{> ui/button label="変更を保存" variant="primary" type="submit"}}
+            {{> ui/button label="変更を保存" loadingLabel="保存中" variant="primary" type="submit"}}
             {{> ui/button label="入力をリセット" variant="outline" type="reset"}}
         </div>
     </fieldset>
@@ -45,8 +49,32 @@
         <div data-edit-success hidden>{{> ui/notice tone="success" kind="成功" text="変更を保存しました。"}}</div>
         <div data-edit-failure hidden>{{> ui/notice tone="danger" kind="エラー" text="変更を保存できませんでした。"}}</div>
         <div data-edit-unchanged hidden>{{> ui/notice tone="info" kind="情報" text="保存する変更はありません。"}}</div>
+        <div data-edit-waiting hidden>{{> ui/notice tone="info" kind="情報" text="保存結果が確定するまでお待ちください。完了後に移動先を改めて選んでください。"}}</div>
+        <div data-edit-navigation-failure hidden>{{> ui/notice tone="danger" kind="エラー" text="画面を移動できませんでした。入力は保持されています。"}}</div>
+    </div>
+    <div data-edit-conflict hidden>
+        <div role="status">{{> ui/notice tone="warning" kind="警告" title="保存済みのデータが更新されています" text="現在の入力は保持されています。"}}</div>
+        <span data-edit-reload>{{> ui/button label="最新の保存済みデータを読み込む" type="button" variant="outline"}}</span>
     </div>
     {{> ui/button label="データ一覧に戻る" variant="ghost" href="../"}}
+    {{#*inline "edit-leave-actions"}}
+    <span data-dialog-result="cancel" data-dialog-initial>{{> ui/button label="編集を続ける" type="button" variant="outline"}}</span>
+    <span data-dialog-result="confirm">{{> ui/button label="変更を破棄して移動" type="button" variant="danger"}}</span>
+    {{/inline}}
+    {{#*inline "edit-discard-actions"}}
+    <span data-dialog-result="cancel" data-dialog-initial>{{> ui/button label="編集を続ける" type="button" variant="outline"}}</span>
+    <span data-dialog-result="confirm">{{> ui/button label="変更を破棄して読み込む" type="button" variant="danger"}}</span>
+    {{/inline}}
+    <div data-edit-leave>
+    {{#> ui/dialog id="edit-leave-dialog" title="未保存の変更があります" footerPartial="edit-leave-actions"}}
+    <p>保存せずに移動すると、変更した内容が失われます。</p>
+    {{/ui/dialog}}
+    </div>
+    <div data-edit-discard>
+    {{#> ui/dialog id="edit-discard-dialog" title="最新の保存済みデータを読み込みますか" footerPartial="edit-discard-actions"}}
+    <p>読み込みに成功すると、現在の未保存の入力が最新の保存値に置き換わります。</p>
+    {{/ui/dialog}}
+    </div>
     </div>
     {{/layout/app-shell}}
     <script type="module" src="/main.js"></script>

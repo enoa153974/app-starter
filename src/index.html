@@ -7,7 +7,10 @@
     {{#> layout/app-shell shellId="app" app=app navigation=navigation title="ダッシュボード" pageActionsPartial="pages/dashboard-actions"}}
     <div data-record-dashboard>
         <div data-dashboard-loading role="status">{{> ui/state variant="loading" title="集計を取得しています。"}}</div>
-        <div data-dashboard-error role="status" hidden>{{> ui/state variant="error" title="集計を取得できませんでした。"}}</div>
+        <div data-dashboard-error hidden>
+            <div role="status">{{> ui/state variant="error" title="集計を取得できませんでした。"}}</div>
+            <span data-dashboard-retry>{{> ui/button label="集計を再取得" type="button" variant="outline"}}</span>
+        </div>
         <div data-dashboard-metrics hidden>
             <div class="l-dashboard__metrics">
                 {{> ui/kpi-card label="登録データ" dynamic=true unit="件" icon="list" iconPrefix=shellId}}

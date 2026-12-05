@@ -105,6 +105,7 @@ export function initDataList(root, { state: initialState, clearState, readFilter
     const summary = root.querySelector('[data-list-summary]');
     const loading = root.querySelector('[data-list-loading]');
     const error = root.querySelector('[data-list-error]');
+    const retry = root.querySelector('[data-list-retry] button');
     if (!form || !size || !body || !rowTemplate || !emptyTemplate || !noResultsTemplate || !pagination || !summary) return;
     initialized.add(root);
 
@@ -114,6 +115,7 @@ export function initDataList(root, { state: initialState, clearState, readFilter
     let compositionTimer;
     let imeEnter = false;
     let request = 0;
+    let hasResult = false;
 
     function setControls(enabled) {
         fields.disabled = !enabled;
@@ -147,20 +149,35 @@ export function initDataList(root, { state: initialState, clearState, readFilter
             body.replaceChildren();
             summary.textContent = '';
         }
-        if (loading) loading.hidden = false;
+        if (loading) {
+            loading.hidden = hasResult;
+            body.inert = true;
+            body.setAttribute('aria-busy', 'true');
+            retry.disabled = true;
+            if (hasResult) summary.textContent = '更新中です。表には直前の結果を表示しています。';
+        }
         if (error) error.hidden = true;
+        function finish() {
+            if (!loading) return;
+            loading.hidden = true;
+            body.inert = false;
+            body.setAttribute('aria-busy', 'false');
+            retry.disabled = false;
+        }
         function success(result) {
             if (current !== request) return;
             setControls(true);
             renderResult(result);
-            if (loading) loading.hidden = true;
+            hasResult = true;
+            finish();
         }
         function failure(cause) {
             if (current !== request) return;
             setControls(false);
             body.replaceChildren();
             summary.textContent = '';
-            if (loading) loading.hidden = true;
+            hasResult = false;
+            finish();
             if (error) error.hidden = false;
             onError?.(cause);
         }

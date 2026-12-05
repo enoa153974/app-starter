@@ -1,7 +1,10 @@
 <div class="c-data-list l-stack l-stack--sm" data-record-list="{{sample}}">
     {{#if pending}}
     <div data-list-loading role="status">{{> ui/state variant="loading" title="一覧を取得しています。"}}</div>
-    <div data-list-error role="status" hidden>{{> ui/state variant="error" title="一覧を取得できませんでした。"}}</div>
+    <div data-list-error hidden>
+        <div role="status">{{> ui/state variant="error" title="一覧を取得できませんでした。"}}</div>
+        <span data-list-retry>{{> ui/button label="一覧を再取得" type="button" variant="outline"}}</span>
+    </div>
     {{/if}}
     {{#> components/list/filters}}
         {{#> components/form/form-group id=keywordId label="キーワード"}}

@@ -20,7 +20,8 @@ if (root) {
             error.querySelector('[data-state-title]').textContent = recordError(cause, '一覧を取得できませんでした。');
         },
     });
+    root.querySelector('[data-list-retry] button').addEventListener('click', () => refresh?.());
     window.addEventListener('pageshow', (event) => {
-        if (event.persisted) refresh?.(true);
+        if (event.persisted) refresh?.();
     });
 }

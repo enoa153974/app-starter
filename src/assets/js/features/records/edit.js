@@ -1,4 +1,16 @@
 const fields = ['name', 'status', 'date', 'category', 'notes', 'active'];
+const labels = { name: '名称', status: 'ステータス', date: '日付', category: '分類', notes: '備考', active: '有効状態' };
+
+export function compareEdits(saved, changes, latest) {
+    const conflicts = [];
+    const pending = {};
+    for (const [name, value] of Object.entries(changes)) {
+        if (value === latest[name]) continue;
+        if (saved[name] !== latest[name]) conflicts.push(labels[name]);
+        else pending[name] = value;
+    }
+    return { conflicts, pending };
+}
 
 export function editHref(id) {
     return `./edit/?${new URLSearchParams({ id })}`;

@@ -52,3 +52,5 @@ DOM取得は `qs(selector, root)`・`qsa(selector, root)` を使います。依�
 架空レコードの取得・更新と開発用ストレージの仕様は [レコードのデータアクセス](docs/10_data_access.md) を参照してください。
 
 ダッシュボード・一覧・詳細／編集の起動と画面間のデータ連携は [業務画面とレコードAPIの接続](docs/11_page_integration.md) を参照してください。
+
+未保存の編集保護、再試行、競合時の復帰は [画面の状態管理と操作保護](docs/12_state_management.md) を参照してください。
