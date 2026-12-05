@@ -20,16 +20,10 @@ export function listSummary({ total, count, first, last }) {
     return `全${total}件・結果${count}件・表示${count ? `${first}〜${last}件` : '0件'}`;
 }
 
-function renderRows(body, rowTemplate, rows, emptyMessage) {
+function renderRows(body, rowTemplate, rows, emptyTemplate) {
     const document = body.ownerDocument;
     if (!rows.length) {
-        const row = document.createElement('tr');
-        const cell = document.createElement('td');
-        cell.className = 'c-table__empty';
-        cell.colSpan = rowTemplate.content.firstElementChild.cells.length;
-        cell.textContent = emptyMessage;
-        row.append(cell);
-        body.replaceChildren(row);
+        body.replaceChildren(emptyTemplate.content.cloneNode(true));
         return;
     }
 
@@ -101,9 +95,11 @@ export function initDataList(root, { state: initialState, clearState, readFilter
     const size = root.querySelector('[data-list-size] select');
     const body = root.querySelector('[data-list-body]');
     const rowTemplate = root.querySelector('[data-list-row-template]');
+    const emptyTemplate = root.querySelector('[data-list-empty-template]');
+    const noResultsTemplate = root.querySelector('[data-list-no-results-template]');
     const pagination = root.querySelector('[data-list-pagination]');
     const summary = root.querySelector('[data-list-summary]');
-    if (!form || !size || !body || !rowTemplate || !pagination || !summary) return;
+    if (!form || !size || !body || !rowTemplate || !emptyTemplate || !noResultsTemplate || !pagination || !summary) return;
     initialized.add(root);
 
     const state = { ...initialState };
@@ -115,8 +111,7 @@ export function initDataList(root, { state: initialState, clearState, readFilter
     function render() {
         const result = getResult(state);
         state.page = result.page;
-        const emptyMessage = result.total ? '検索条件に一致するデータがありません。' : 'データがありません。';
-        renderRows(body, rowTemplate, result.rows, emptyMessage);
+        renderRows(body, rowTemplate, result.rows, result.total ? noResultsTemplate : emptyTemplate);
         summary.textContent = listSummary(result);
         for (const button of sortButtons) {
             const active = button.dataset.listSort === state.sortKey;

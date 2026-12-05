@@ -1,59 +1,21 @@
-/* ==================================================
-Accordion
---------------------------------------------------
-汎用アコーディオンUI
+.c-accordion {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    overflow-wrap: anywhere;
 
-■用途
---------------------------------------------------
-FAQ
-利用規約
-折りたたみメニュー
-サービス説明
-など
-
-■基本HTML構造
---------------------------------------------------
-
-<div class="accordion">
-
-    <button class="accordion__btn">
-        タイトル
-    </button>
-
-    <div class="accordion__content">
-        コンテンツ
-    </div>
-
-</div>
-
-■JS制御クラス
---------------------------------------------------
-.accordion.open
-
-================================================== */
-
-.accordion {
-
-    &__btn {
-        width: 100%;
+    &__summary {
+        padding: var(--space-xs) var(--space-s);
         cursor: pointer;
-
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-
-        text-align: left;
-
-        border: none;
-        background: none;
-
-        padding: var(--space-m) 0;
+        font-weight: var(--font-weight-semibold);
     }
 
-    &__content {
-        overflow: hidden;
-        max-height: 0;
-        transition: max-height .35s ease;
+    &[open] > &__summary {
+        border-block-end: 1px solid var(--color-border);
+        background: var(--bg-color);
     }
 
+    &__body {
+        padding: var(--space-s);
+    }
 }

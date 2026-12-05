@@ -18,11 +18,13 @@
             {{#each rows}}
             {{> components/list/table-row cells=cells actionHref=../actionHref actionLabel=../actionLabel actionPartial=../actionPartial}}
             {{else}}
-            <tr><td class="c-table__empty" colspan="{{columns.length}}">{{emptyMessage}}</td></tr>
+            {{> components/list/empty-row columnCount=columns.length title=emptyMessage variant=emptyVariant}}
             {{/each}}
         </tbody>
     </table>
 </div>
 {{#if rowTemplate}}
 <template data-list-row-template>{{> components/list/table-row cells=rowTemplate actionHref=actionHref actionLabel=actionLabel actionPartial=actionPartial}}</template>
+<template data-list-empty-template>{{> components/list/empty-row columnCount=columns.length title="データがありません。" variant="empty"}}</template>
+<template data-list-no-results-template>{{> components/list/empty-row columnCount=columns.length title="検索条件に一致するデータがありません。" variant="no-results"}}</template>
 {{/if}}

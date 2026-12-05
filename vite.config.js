@@ -9,6 +9,7 @@ import navigation from './src/data/navigation.json';
 import recordsSample from './src/data/records-sample.json';
 import { columns, defaultState, listRecords, pageSizes, sampleList, statuses } from './src/assets/js/features/records/list.js';
 import { listSummary, paginationItems } from './src/assets/js/ui/data-list.js';
+import { stepLabel } from './src/assets/js/ui/steps.js';
 
 const root = fileURLToPath(new URL('./src/', import.meta.url));
 
@@ -67,6 +68,7 @@ function recordsView(id, caption, sample, actionHref) {
         previousDisabled: true,
         nextDisabled: result.pages <= 1,
         emptyMessage: result.total ? '検索条件に一致するデータがありません。' : 'データがありません。',
+        emptyVariant: result.total ? 'no-results' : 'empty',
     };
 }
 
@@ -92,6 +94,17 @@ function pageContext(pagePath) {
                 recordsView('catalog-list-single', '1件の一覧', 'single', '../records/edit/'),
                 recordsView('catalog-list-empty', '元データ0件', 'empty', '../records/edit/'),
                 recordsView('catalog-list-miss', '検索結果0件', 'miss', '../records/edit/'),
+            ],
+            feedbackTabs: [
+                { key: 'summary', label: '概要', partial: 'feedback-tab-summary' },
+                { key: 'details', label: '詳細', text: 'パネルの内容を確認できます。' },
+                { key: 'disabled', label: '無効', disabled: true },
+            ],
+            feedbackSteps: [
+                { number: 1, label: '入力', state: 'current', description: '入力値はページを開いている間だけ保持されます。' },
+                { number: 2, label: '確認', state: 'pending' },
+                { number: 3, label: '完了', state: 'pending' },
+                { number: 4, label: '操作不可の工程の見本', state: 'unavailable' },
             ],
         }),
         formExample: current === 'records/edit/index.html' ? formExamples.edit
@@ -119,6 +132,14 @@ export default defineConfig({
             partialDirectory: resolve(root, 'partials'),
             context: pageContext,
             helpers: {
+                prepareTabs: (tabs, initial) => {
+                    if (!Array.isArray(tabs)) return [];
+                    const selected = tabs.find((tab) => !tab.disabled && tab.key === initial)
+                        ?? tabs.find((tab) => !tab.disabled);
+                    return tabs.map((tab) => ({ ...tab, selected: tab === selected }));
+                },
+                stepLabel,
+                stepCurrent: (state) => state === 'current',
                 safeButtonHref,
                 buttonClasses,
                 buttonDisabled: (disabled, loading) => Boolean(disabled || loading),

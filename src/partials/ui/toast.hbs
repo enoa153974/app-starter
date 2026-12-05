@@ -1,0 +1,10 @@
+<div class="c-toast-region" data-toasts>
+    <div class="u-visually-hidden" role="log" aria-label="操作結果" data-toast-live></div>
+    <div class="c-toast-region__items" aria-label="表示中の通知" data-toast-items></div>
+    <template data-toast-template>
+        <div class="c-toast" data-toast>
+            <div><p class="c-toast__kind" data-toast-kind></p><p data-toast-message></p></div>
+            <span data-toast-dismiss>{{> ui/button label="閉じる" variant="ghost" type="button" size="small"}}</span>
+        </div>
+    </template>
+</div>

@@ -1,3 +1,4 @@
+import './feedback.js';
 import { initRecordLists } from '../assets/js/pages/records.js';
 import { initFormDemo } from '../assets/js/form-demo.js';
 import '../assets/scss/pages/_ui-catalog.scss';

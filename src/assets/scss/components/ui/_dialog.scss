@@ -1,0 +1,54 @@
+.c-dialog {
+    inset: 0;
+    inline-size: min(36rem, calc(100% - var(--space-r)));
+    max-block-size: calc(100dvb - var(--space-r));
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--text-color);
+    overflow-wrap: anywhere;
+
+    &::backdrop {
+        background: var(--color-overlay);
+    }
+
+    &__layout {
+        display: flex;
+        flex-direction: column;
+        max-block-size: calc(100dvb - var(--space-r) - 2px);
+    }
+
+    &__header,
+    &__footer {
+        display: flex;
+        flex: none;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-2xs);
+        padding: var(--space-s);
+    }
+
+    &__header {
+        border-block-end: 1px solid var(--color-border);
+    }
+
+    &__footer {
+        justify-content: flex-end;
+        border-block-start: 1px solid var(--color-border);
+    }
+
+    &__title {
+        min-inline-size: 0;
+        font-size: var(--font-size-section-title);
+    }
+
+    &__body {
+        min-block-size: 0;
+        padding: var(--space-s);
+        overflow: auto;
+    }
+}

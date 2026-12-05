@@ -1,0 +1,36 @@
+.c-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: var(--space-2xs);
+
+    &__item {
+        display: flex;
+        align-items: baseline;
+        gap: var(--space-2xs);
+        min-inline-size: 0;
+        padding: var(--space-xs);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        overflow-wrap: anywhere;
+
+        &[aria-current='step'] {
+            border-color: var(--main-color);
+            background: var(--main-color-light);
+        }
+
+        &[data-step-state='unavailable'] {
+            background: var(--color-disabled-bg);
+        }
+    }
+
+    &__number,
+    &__label {
+        font-weight: var(--font-weight-semibold);
+    }
+
+    &__status,
+    &__description {
+        color: var(--color-text-muted);
+        font-size: var(--font-size-caption);
+    }
+}

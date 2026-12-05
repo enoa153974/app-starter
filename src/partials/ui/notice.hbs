@@ -1,0 +1,7 @@
+<aside class="c-notice c-notice--{{tone}}"{{#if urgent}} role="alert"{{/if}}>
+    <p class="c-notice__kind">{{kind}}</p>
+    {{#if title}}<p class="c-notice__title">{{title}}</p>{{/if}}
+    {{#if icon}}<svg class="c-notice__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#{{iconPrefix}}-icon-{{icon}}"></use></svg>{{/if}}
+    {{#if text}}<p>{{text}}</p>{{/if}}
+    {{#if actionsPartial}}<div class="c-notice__actions">{{> (lookup . "actionsPartial")}}</div>{{/if}}
+</aside>

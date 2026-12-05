@@ -1,0 +1,12 @@
+<ol class="c-steps" role="list" aria-label="{{label}}" data-steps>
+    {{#each steps}}
+    <li class="c-steps__item" data-step data-step-state="{{state}}"{{#if (stepCurrent state)}} aria-current="step"{{/if}}>
+        <span class="c-steps__number">{{number}}</span>
+        <div>
+            <p class="c-steps__label">{{label}}</p>
+            <p class="c-steps__status" data-step-label>{{stepLabel state}}</p>
+            {{#if description}}<p class="c-steps__description">{{description}}</p>{{/if}}
+        </div>
+    </li>
+    {{/each}}
+</ol>

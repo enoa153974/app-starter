@@ -159,6 +159,117 @@
         {{> components/list/records-list this}}
         {{/each}}
     </section>
+    <section class="l-ui-catalog__section" data-feedback-demo aria-labelledby="feedback-title">
+        <h2 class="c-card__title" id="feedback-title">操作補助とフィードバック</h2>
+        {{#> ui/card}}
+        <div class="l-stack l-stack--sm">
+            <h3 class="c-card__title">ダイアログ</h3>
+            <div class="l-cluster l-cluster--sm">
+                <span data-demo-dialog="demo-dialog-info">{{> ui/button label="情報を開く" variant="outline" type="button"}}</span>
+                <span data-demo-dialog="demo-dialog-confirm">{{> ui/button label="確認を開く" variant="outline" type="button"}}</span>
+                <span data-demo-dialog="demo-dialog-danger">{{> ui/button label="危険操作の見本" variant="danger" type="button"}}</span>
+            </div>
+            <p role="status" data-demo-dialog-result></p>
+            {{#*inline "feedback-dialog-confirm"}}
+            <span data-dialog-result="cancel">{{> ui/button label="キャンセル" variant="outline" type="button"}}</span>
+            <span data-dialog-result="confirm">{{> ui/button label="確認" variant="primary" type="button"}}</span>
+            {{/inline}}
+            {{#*inline "feedback-dialog-danger"}}
+            <span data-dialog-result="cancel" data-dialog-initial>{{> ui/button label="キャンセル" variant="outline" type="button"}}</span>
+            <span data-dialog-result="confirm">{{> ui/button label="見本の確認" variant="danger" type="button"}}</span>
+            {{/inline}}
+            {{#> ui/dialog id="demo-dialog-info" title="情報表示の見本" closeOnBackdrop=true}}
+            <div class="l-stack l-stack--xs">
+                <p>このダイアログは背景をクリックしても閉じられます。</p>
+                <p>狭い画面で、本文をスクロールしても「閉じる」を操作できます。</p>
+                <ul class="l-stack l-stack--xs">
+                    <li>ダイアログ名は見出しから設定します。</li>
+                    <li>開くボタンは本文の外に置いています。</li>
+                    <li>Tabでダイアログ内の操作へ移動できます。</li>
+                    <li>Escapeで閉じられます。</li>
+                    <li>閉じると開いたボタンへ戻ります。</li>
+                    <li>この長い本文はスクロールを確認する見本です。</li>
+                </ul>
+            </div>
+            {{/ui/dialog}}
+            {{#> ui/dialog id="demo-dialog-confirm" title="操作を確認" footerPartial="feedback-dialog-confirm"}}
+            <p>確認またはキャンセルの結果を表示します。実際の処理は行いません。</p>
+            {{/ui/dialog}}
+            {{#> ui/dialog id="demo-dialog-danger" title="危険な操作を確認" footerPartial="feedback-dialog-danger"}}
+            <p>最初にキャンセルへフォーカスします。この見本はデータを削除しません。</p>
+            {{/ui/dialog}}
+        </div>
+        {{/ui/card}}
+        {{#> ui/card}}
+        <div class="l-stack l-stack--sm">
+            <h3 class="c-card__title">タブ</h3>
+            {{#*inline "feedback-tab-summary"}}<p>左右キーで移動し、EnterまたはSpaceで選択します。</p>{{/inline}}
+            {{> components/tabs id="demo-tabs-first" label="タブの見本1" tabs=feedbackTabs initial="summary"}}
+            {{> components/tabs id="demo-tabs-second" label="タブの見本2" tabs=feedbackTabs initial="details"}}
+        </div>
+        {{/ui/card}}
+        {{#> ui/card}}
+        <div class="l-stack l-stack--sm">
+            <h3 class="c-card__title">アコーディオン</h3>
+            {{#> components/accordion title="最初から開いている項目" open=true}}<p>この項目は初期状態で開いています。</p>{{/components/accordion}}
+            {{#> components/accordion title="狭い画面でも折り返す長い見出しを持つ独立した項目"}}<p>開いても最初の項目は閉じません。</p>{{/components/accordion}}
+        </div>
+        {{/ui/card}}
+        {{#> ui/card}}
+        <div class="l-stack l-stack--sm">
+            <h3 class="c-card__title">インライン通知</h3>
+            {{> ui/notice tone="info" kind="情報" title="入力のヒント" text="補足情報はページ内に表示します。" icon="list" iconPrefix=shellId}}
+            {{> ui/notice tone="success" kind="成功" text="確認操作が完了した場合の見本です。"}}
+            {{> ui/notice tone="warning" kind="警告" text="作業を続ける前に内容を確認してください。"}}
+            {{> ui/notice tone="danger" kind="エラー" text="対応が必要な情報はページ内に残します。"}}
+        </div>
+        {{/ui/card}}
+        {{#> ui/card}}
+        <div class="l-stack l-stack--sm">
+            <h3 class="c-card__title">トースト</h3>
+            <div class="l-cluster l-cluster--sm">
+                <span data-demo-toast="info">{{> ui/button label="情報" variant="outline" type="button"}}</span>
+                <span data-demo-toast="success">{{> ui/button label="成功" variant="outline" type="button"}}</span>
+                <span data-demo-toast="warning">{{> ui/button label="警告" variant="outline" type="button"}}</span>
+                <span data-demo-toast="danger">{{> ui/button label="エラー" variant="outline" type="button"}}</span>
+            </div>
+            <p>情報・成功は自動で消えます。警告・エラーは閉じるまで表示します。</p>
+            <p role="status" data-demo-toast-limit></p>
+            {{> ui/toast}}
+        </div>
+        {{/ui/card}}
+        {{#> ui/card}}
+        <div class="l-stack l-stack--sm" data-demo-steps>
+            <h3 class="c-card__title">ステップ</h3>
+            {{> ui/steps label="入力確認の工程" steps=feedbackSteps}}
+            <div data-demo-step-panel>
+                {{#> components/form/form-group id="feedback-step-input" label="名称"}}
+                    {{> components/form/input id="feedback-step-input" name="demoName" placeholder="入力し、次へ進んで戻る"}}
+                {{/components/form/form-group}}
+            </div>
+            <p data-demo-step-panel hidden>入力内容を確認する工程の見本です。</p>
+            <p data-demo-step-panel hidden>最後の工程です。データは保存していません。</p>
+            <div class="l-cluster l-cluster--sm">
+                <span data-demo-step-move="-1">{{> ui/button label="前へ" variant="outline" type="button" disabled=true}}</span>
+                <span data-demo-step-move="1">{{> ui/button label="次へ" variant="primary" type="button"}}</span>
+            </div>
+            <p role="status" data-demo-step-status>全3工程のうち1番目</p>
+        </div>
+        {{/ui/card}}
+        {{#> ui/card}}
+        <div class="l-stack l-stack--sm">
+            <h3 class="c-card__title">状態表示</h3>
+            {{> ui/state variant="empty" title="データがありません。" description="元データが0件の場合の表示です。"}}
+            {{> ui/state variant="no-results" title="検索結果がありません。" description="条件を変えて確認してください。"}}
+            <div data-demo-busy aria-busy="true">
+                {{> ui/state variant="loading" title="読み込み中" description="読み込み時の表示見本です。"}}
+            </div>
+            <span data-demo-busy-toggle>{{> ui/button label="読み込み状態を切り替える" variant="outline" type="button"}}</span>
+            <p role="status" data-demo-busy-status></p>
+            {{> ui/state variant="error" title="データを表示できません。" description="エラー状態の見本です。"}}
+        </div>
+        {{/ui/card}}
+    </section>
     {{/layout/app-shell}}
     <script type="module" src="/main.js"></script>
     <script type="module" src="./catalog.js"></script>

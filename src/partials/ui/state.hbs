@@ -1,0 +1,6 @@
+<div class="c-state c-state--{{variant}}">
+    {{#if icon}}<svg class="c-state__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#{{iconPrefix}}-icon-{{icon}}"></use></svg>{{/if}}
+    <p class="c-state__title" data-state-title>{{title}}</p>
+    {{#if description}}<p class="c-state__description">{{description}}</p>{{/if}}
+    {{#if actionsPartial}}<div class="c-state__actions">{{> (lookup . "actionsPartial")}}</div>{{/if}}
+</div>

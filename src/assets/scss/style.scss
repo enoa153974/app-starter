@@ -46,6 +46,11 @@
 @use 'components/ui/button';
 /* アコーディオン */
 @use 'components/ui/accordion';
+@use 'components/ui/dialog';
+@use 'components/ui/notice';
+@use 'components/ui/toast';
+@use 'components/ui/steps';
+@use 'components/ui/state';
 /* tabs */
 @use 'components/ui/tabs';
 /* パンくずリストのcss */

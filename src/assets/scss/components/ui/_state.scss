@@ -1,0 +1,33 @@
+.c-state {
+    padding: var(--space-s);
+    overflow-wrap: anywhere;
+
+    &__title {
+        color: var(--text-color);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    &__description {
+        color: var(--color-text-muted);
+    }
+
+    &__actions {
+        margin-block-start: var(--space-2xs);
+    }
+
+    &__icon {
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+        stroke: currentcolor;
+        stroke-width: 1.75;
+        fill: none;
+    }
+
+    &--error {
+        border-inline-start: 3px solid var(--color-danger);
+    }
+
+    &--loading {
+        border-inline-start: 3px solid var(--color-info);
+    }
+}

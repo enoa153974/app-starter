@@ -1,0 +1,48 @@
+.c-notice,
+.c-toast {
+    --feedback-tone: var(--color-info);
+
+    padding: var(--space-xs) var(--space-s);
+    border: 1px solid var(--color-border);
+    border-inline-start: 3px solid var(--feedback-tone);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    overflow-wrap: anywhere;
+}
+
+.c-notice--success,
+.c-toast[data-toast-tone='success'] {
+    --feedback-tone: var(--color-success);
+}
+
+.c-notice--warning,
+.c-toast[data-toast-tone='warning'] {
+    --feedback-tone: var(--color-warning);
+}
+
+.c-notice--danger,
+.c-toast[data-toast-tone='danger'] {
+    --feedback-tone: var(--color-danger);
+}
+
+.c-notice__kind,
+.c-toast__kind {
+    font-size: var(--font-size-caption);
+    font-weight: var(--font-weight-semibold);
+}
+
+.c-notice__title {
+    font-weight: var(--font-weight-bold);
+}
+
+.c-notice__actions {
+    margin-block-start: var(--space-2xs);
+}
+
+.c-notice__icon {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    stroke: currentcolor;
+    stroke-width: 1.75;
+    fill: none;
+}
