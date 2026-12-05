@@ -5,6 +5,7 @@ export const statuses = [
     { value: 'pending', label: '確認待ち' },
     { value: 'complete', label: '完了' },
 ];
+export const categoryLabels = { general: '一般', other: 'その他' };
 
 export const pageSizes = [5, 10, 20].map((value) => ({ value, label: String(value) }));
 export const defaultState = { keyword: '', status: '', sortKey: '', direction: 'ascending', page: 1, pageSize: pageSizes[0].value };
@@ -25,7 +26,7 @@ export const columns = [
     { key: 'action', label: '操作', action: true },
 ];
 
-export function listRecords(records, state) {
+export function queryRecords(records, state) {
     const keyword = state.keyword.trim().toLocaleLowerCase('ja');
     const queried = records.filter(({ name }) => (name ?? '').toLocaleLowerCase('ja').includes(keyword));
     const filtered = queried.filter(({ status }) => !state.status || status === state.status);
@@ -45,17 +46,24 @@ export function listRecords(records, state) {
         });
     }
 
-    const pageSize = pageSizes.some(({ value }) => value === state.pageSize) ? state.pageSize : defaultState.pageSize;
     const count = filtered.length;
+    const pageSize = state.pageSize ?? Math.max(1, count);
     const pages = Math.ceil(count / pageSize);
-    const page = Math.min(Math.max(1, Math.trunc(state.page) || 1), Math.max(1, pages));
+    const page = state.pageSize === undefined ? 1 : Math.min(state.page, Math.max(1, pages));
     const offset = (page - 1) * pageSize;
     return {
-        rows: filtered.slice(offset, offset + pageSize).map(recordRow),
+        records: filtered.slice(offset, offset + pageSize),
         total: records.length, count, page, pages,
         first: count ? offset + 1 : 0,
         last: Math.min(count, offset + pageSize),
     };
+}
+
+export function listRecords(records, state) {
+    const pageSize = pageSizes.some(({ value }) => value === state.pageSize) ? state.pageSize : defaultState.pageSize;
+    const page = Math.max(1, Math.trunc(state.page) || 1);
+    const { records: selected, ...counts } = queryRecords(records, { ...state, page, pageSize });
+    return { rows: selected.map(recordRow), ...counts };
 }
 
 export function recordRow(record) {
@@ -64,7 +72,7 @@ export function recordRow(record) {
         cells: columns.map((column) => {
             const value = record[column.key];
             if (column.badge) return { ...column, text: status?.label ?? '未設定', tone: record.status === 'complete' ? 'success' : 'warning' };
-            if (column.key === 'category') return { ...column, text: value === 'general' ? '一般' : value === 'other' ? 'その他' : '—' };
+            if (column.key === 'category') return { ...column, text: Object.hasOwn(categoryLabels, value) ? categoryLabels[value] : '—' };
             return { ...column, text: value == null || value === '' ? '—' : String(value), dateValue: column.date ? value : undefined };
         }),
     };
