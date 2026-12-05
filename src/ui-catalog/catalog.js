@@ -1,7 +1,11 @@
-import './feedback.js';
+import { initFeedback } from './feedback.js';
+import { initReference } from './reference.js';
 import { initRecordLists } from '../assets/js/pages/records.js';
 import { initFormDemo } from '../assets/js/form-demo.js';
 import '../assets/scss/pages/_ui-catalog.scss';
+
+initReference(document.querySelector('[data-catalog]'));
+initFeedback(document.querySelector('[data-feedback-demo]'));
 
 const catalog = document.querySelector('[data-ui-catalog]');
 const feedback = catalog.querySelector('[data-ui-demo-feedback]');

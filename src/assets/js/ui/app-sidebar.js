@@ -1,9 +1,9 @@
 import { qs, qsa } from '../dom.js';
 
 const initialized = new WeakSet();
-const storageKey = 'app-starter:sidebar-collapsed';
+const defaultStorageKey = 'app-starter:sidebar-collapsed';
 
-function readCollapsed(fallback = false) {
+function readCollapsed(storageKey, fallback = false) {
     try {
         return window.localStorage.getItem(storageKey) === 'true';
     } catch {
@@ -11,7 +11,7 @@ function readCollapsed(fallback = false) {
     }
 }
 
-function saveCollapsed(collapsed) {
+function saveCollapsed(storageKey, collapsed) {
     try {
         window.localStorage.setItem(storageKey, String(collapsed));
     } catch {
@@ -30,7 +30,8 @@ export function initAppSidebar(root) {
     if (!sidebar || !workspace || !toggle || !close || !overlay) return;
     initialized.add(root);
 
-    let collapsed = readCollapsed();
+    const storageKey = root.dataset.appSidebarStorage || defaultStorageKey;
+    let collapsed = readCollapsed(storageKey);
     let drawerMode;
     let drawerOpen = false;
 
@@ -89,12 +90,16 @@ export function initAppSidebar(root) {
             return;
         }
         collapsed = !collapsed;
-        saveCollapsed(collapsed);
+        saveCollapsed(storageKey, collapsed);
         render();
     });
 
     close.addEventListener('click', closeDrawer);
     overlay.addEventListener('click', closeDrawer);
+    sidebar.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        if (event.target.closest('[data-app-drawer-link]')) closeDrawer();
+    });
 
     root.addEventListener('keydown', (event) => {
         if (!drawerOpen || event.defaultPrevented) return;
@@ -105,7 +110,7 @@ export function initAppSidebar(root) {
         }
         if (event.key !== 'Tab') return;
 
-        const links = qsa('a[href]', sidebar);
+        const links = qsa('a[href]', sidebar).filter((link) => !link.closest('[hidden]'));
         const last = links.at(-1) || close;
         if (event.shiftKey && document.activeElement === close) {
             event.preventDefault();
@@ -120,7 +125,7 @@ export function initAppSidebar(root) {
     window.addEventListener('load', syncMode, { once: true });
     window.addEventListener('pageshow', (event) => {
         if (!event.persisted) return;
-        collapsed = readCollapsed(collapsed);
+        collapsed = readCollapsed(storageKey, collapsed);
         syncMode();
         closeDrawer();
         render();

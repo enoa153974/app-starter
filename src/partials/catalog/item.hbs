@@ -1,0 +1,28 @@
+<article class="l-ui-catalog__item" id="{{item.id}}" data-catalog-item="{{item.id}}" data-catalog-search="{{item.search}}" aria-labelledby="{{item.id}}-title">
+    <h3 id="{{item.id}}-title" tabindex="-1">{{item.label}}</h3>
+    <p>{{item.description}}</p>
+    {{#if item.demo}}
+    <div class="l-ui-catalog__demo" data-catalog-demo>
+        {{> (lookup item "demo") context}}
+    </div>
+    {{/if}}
+    {{#if item.notes}}
+    <p>{{item.notes}}</p>
+    {{/if}}
+    {{#if item.code}}
+    {{> catalog/code label="Handlebars" code=item.code}}
+    {{/if}}
+    {{#if item.html}}
+    {{> catalog/code label="HTML" code=item.html}}
+    {{else if item.capture}}
+    {{> catalog/code label="HTML" capture=true}}
+    {{/if}}
+    {{#if item.js}}
+    {{> catalog/code label="JavaScript" code=item.js}}
+    {{/if}}
+    {{#if item.paths}}
+    {{#each item.paths}}
+    {{> catalog/code label=label code=path}}
+    {{/each}}
+    {{/if}}
+</article>

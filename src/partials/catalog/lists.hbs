@@ -1,0 +1,21 @@
+{{#*inline "table-demo"}}
+    <div class="l-ui-catalog__narrow">
+        {{!-- snippet:table --}}
+        {{> components/list/table id=basicList.id caption=basicList.caption columns=basicList.columns rows=basicList.rows}}
+        {{!-- /snippet:table --}}
+    </div>
+{{/inline}}
+
+{{#*inline "records-list-demo"}}
+    {{!-- snippet:records-list --}}
+    {{#each catalogLists}}
+    {{> components/list/records-list this}}
+    {{/each}}
+    {{!-- /snippet:records-list --}}
+{{/inline}}
+
+<div class="l-ui-catalog__items">
+    {{#each items}}
+    {{> catalog/item item=this context=../context}}
+    {{/each}}
+</div>

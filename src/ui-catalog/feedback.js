@@ -3,8 +3,8 @@ import { initDialog, openDialog } from '../assets/js/ui/dialog.js';
 import { initToasts } from '../assets/js/ui/toast.js';
 import { renderSteps } from '../assets/js/ui/steps.js';
 
-const demo = document.querySelector('[data-feedback-demo]');
-if (demo) {
+export function initFeedback(demo) {
+    if (!demo) return;
     const dialogs = new Map([...demo.querySelectorAll('[data-dialog]')].map((dialog) => [dialog.id, dialog]));
     const dialogResult = demo.querySelector('[data-demo-dialog-result]');
     const outcomes = { confirm: '確認', cancel: 'キャンセル', close: '閉じるボタン', escape: 'Escape', backdrop: '背景クリック' };

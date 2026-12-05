@@ -1,11 +1,116 @@
+@use 'sass:map';
+@use '../foundation/setting' as v;
+
 .l-ui-catalog {
-    &__narrow {
-        max-inline-size: 24rem;
+    --catalog-breakpoint-names: #{map.keys(v.$breakpoint-list)};
+
+    @each $name, $width in v.$breakpoint-list {
+        --catalog-breakpoint-#{$name}: #{$width}px;
     }
 
-    &__section {
+    display: grid;
+    min-inline-size: 0;
+    gap: var(--space-s);
+
+    &__search {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: var(--space-xs);
+
+        .c-form__group {
+            flex: 1 1 16rem;
+            min-inline-size: 0;
+            max-inline-size: 28rem;
+        }
+    }
+
+    &__category,
+    &__items,
+    &__item {
         display: grid;
+        min-inline-size: 0;
+        gap: var(--space-xs);
+    }
+
+    &__items {
         gap: var(--space-s);
+    }
+
+    &__category {
+        margin-block-end: var(--space-r);
+    }
+
+    &__category-title,
+    &__item > h3 {
+        font-size: var(--font-size-section-title);
+        font-weight: var(--font-weight-bold);
+    }
+
+    &__item {
+        scroll-margin-block-start: var(--space-s);
+        padding: var(--space-s);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        background: var(--color-surface);
+    }
+
+    &__demo {
+        display: grid;
+        min-inline-size: 0;
+        gap: var(--space-xs);
+        padding-block: var(--space-2xs);
+    }
+
+    &__code {
+        min-inline-size: 0;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        padding: var(--space-xs);
+        background: var(--bg-color);
+
+        summary {
+            cursor: pointer;
+        }
+
+        pre {
+            max-inline-size: 100%;
+            margin-block: var(--space-xs);
+            overflow: auto;
+            white-space: pre;
+            overflow-wrap: normal;
+            font-size: var(--font-size-caption);
+        }
+    }
+
+    &__tokens {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+        gap: var(--space-xs);
+
+        > div {
+            min-inline-size: 0;
+            padding: var(--space-xs);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+        }
+    }
+
+    &__swatch {
+        display: block;
+        block-size: var(--control-height);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+    }
+
+    &__tile {
+        padding: var(--space-xs);
+        border: 1px solid var(--color-border);
+        background: var(--bg-color);
+    }
+
+    &__narrow {
+        inline-size: min(100%, 24rem);
     }
 
     &__examples {
@@ -19,5 +124,42 @@
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
         gap: var(--space-s);
+    }
+
+    &__nav-group + &__nav-group {
+        margin-block-start: var(--space-xs);
+        padding-block-start: var(--space-xs);
+        border-block-start: 1px solid var(--color-border);
+    }
+
+    &__nav-heading,
+    &__header-label {
+        font-size: var(--font-size-caption);
+        font-weight: var(--font-weight-bold);
+    }
+
+    &__nav-mark {
+        display: none;
+    }
+
+    &__nav [aria-current='location'] {
+        color: var(--text-color-sub);
+        background: var(--main-color);
+    }
+
+    [hidden] {
+        display: none;
+    }
+}
+
+[data-sidebar-collapsed] .l-ui-catalog {
+    &__nav-heading {
+        display: none;
+    }
+
+    &__nav-mark {
+        display: block;
+        font-size: var(--font-size-caption);
+        white-space: nowrap;
     }
 }

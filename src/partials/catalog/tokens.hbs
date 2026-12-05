@@ -1,0 +1,15 @@
+<dl class="l-ui-catalog__tokens">
+    {{#each tokens}}
+    <div data-catalog-token="{{name}}"{{#if measure}} data-catalog-measure="{{measure}}"{{/if}}>
+        <dt><code>{{name}}</code></dt>
+        <dd>
+            {{#if usage}}<p>{{usage}}</p>{{/if}}
+            {{#if sass}}<p>SCSS <code>${{sass}}</code></p>{{/if}}
+            {{#if color}}<span class="l-ui-catalog__swatch" data-catalog-swatch aria-hidden="true"></span>{{/if}}
+            <p>設定値 <code data-catalog-value></code></p>
+            {{#if measure}}<p>現在の適用値 <output data-catalog-computed></output></p>{{/if}}
+            {{> catalog/code label="CSSの参照式" token=name}}
+        </dd>
+    </div>
+    {{/each}}
+</dl>

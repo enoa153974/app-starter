@@ -16,6 +16,9 @@
             </svg>
         </button>
     </div>
+    {{#if navigationPartial}}
+    {{> (lookup . "navigationPartial")}}
+    {{else}}
     <nav class="c-sidebar__nav" aria-label="メインナビゲーション">
         <ul class="c-sidebar__list">
             {{#each navigation}}
@@ -30,4 +33,5 @@
             {{/each}}
         </ul>
     </nav>
+    {{/if}}
 </aside>

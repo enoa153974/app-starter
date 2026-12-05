@@ -1,6 +1,6 @@
-<div class="l-app-shell" data-app-shell>
+<div class="l-app-shell" data-app-shell{{#if sidebarStorageKey}} data-app-sidebar-storage="{{sidebarStorageKey}}"{{/if}}>
     {{> ui/app-icons prefix=shellId}}
-    {{> layout/sidebar app=app navigation=navigation shellId=shellId}}
+    {{> layout/sidebar app=app navigation=navigation shellId=shellId navigationPartial=sidebarPartial}}
     <div class="l-app-shell__workspace" data-app-workspace>
         {{> layout/app-header shellId=shellId actionsPartial=headerActionsPartial}}
         <main class="l-app-shell__main">

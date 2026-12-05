@@ -1,0 +1,76 @@
+{{#*inline "button-demo"}}
+    <div class="l-ui-catalog__examples">
+        {{!-- snippet:button --}}
+        {{> ui/button label="Primary" variant="primary" demoAction="show"}}
+        {{!-- /snippet:button --}}
+        {{> ui/button label="Secondary" variant="secondary" demoAction="show"}}
+        {{> ui/button label="Outline" variant="outline" demoAction="show"}}
+        {{> ui/button label="Ghost" variant="ghost" demoAction="show"}}
+        {{> ui/button label="操作結果を消去" variant="danger" demoAction="reset"}}
+    </div>
+    <div class="l-ui-catalog__examples">
+        {{> ui/button label="Small" size="small" demoAction="show"}}
+        {{> ui/button label="Medium" demoAction="show"}}
+        {{> ui/button label="Large" size="large" demoAction="show"}}
+        {{> ui/button label="無効" disabled=true}}
+        {{> ui/button label="取得する" variant="primary" loading=true}}
+        {{> ui/button label="対象ボタン" loadingLabel="処理中" demoAction="loading-target"}}
+        {{> ui/button label="Loadingを切り替える" demoAction="toggle-loading" variant="outline"}}
+        {{> ui/button label="データ一覧へ" variant="primary" href="../records/" icon="list" iconPrefix=shellId}}
+        {{> ui/button accessibleLabel="一覧アイコンの操作例" icon="list" iconPrefix=shellId variant="outline" demoAction="show"}}
+        {{> ui/button label="全幅の操作例" fullWidth=true demoAction="show"}}
+    </div>
+    <p role="status" data-ui-demo-feedback>操作結果がここに表示されます。</p>
+{{/inline}}
+
+{{#*inline "card-demo"}}
+{{#*inline "catalog-card-header"}}
+<h3 class="c-card__title">ヘッダー</h3>
+{{/inline}}
+{{#*inline "catalog-card-action-header"}}
+<h3 class="c-card__title">ヘッダーと操作</h3>
+{{> ui/button label="データ一覧へ" href="../records/" variant="outline" size="small"}}
+{{/inline}}
+{{#*inline "catalog-card-footer"}}
+<small>フッターの補足情報</small>
+{{/inline}}
+    <div class="l-ui-catalog__grid">
+        {{!-- snippet:card --}}
+        {{#> ui/card}}<p>本文のみのカード</p>{{/ui/card}}
+        {{!-- /snippet:card --}}
+        {{#> ui/card headerPartial="catalog-card-header"}}<p>ヘッダー付きの本文</p>{{/ui/card}}
+        {{#> ui/card footerPartial="catalog-card-footer"}}<p>フッター付きの本文</p>{{/ui/card}}
+        {{#> ui/card headerPartial="catalog-card-action-header" footerPartial="catalog-card-footer"}}
+        <p>ヘッダーとフッター付きの本文</p>
+        {{/ui/card}}
+    </div>
+{{/inline}}
+
+{{#*inline "kpi-card-demo"}}
+    <div class="l-ui-catalog__grid">
+        {{!-- snippet:kpi-card --}}
+        {{> ui/kpi-card label="件数" value=0}}
+        {{!-- /snippet:kpi-card --}}
+        {{> ui/kpi-card label="合計" value="123,456,789,012" unit="件" description="長い数値と単位の例" icon="list" iconPrefix=shellId}}
+        {{> ui/kpi-card label="稼働状態" value="稼働中" icon="dashboard" iconPrefix=shellId}}
+    </div>
+{{/inline}}
+
+{{#*inline "badge-demo"}}
+    <div class="l-ui-catalog__examples">
+        {{> ui/badge label="未着手" variant="neutral"}}
+        {{> ui/badge label="対応中" variant="primary"}}
+        {{> ui/badge label="参考情報" variant="info"}}
+        {{!-- snippet:badge --}}
+        {{> ui/badge label="完了" variant="success"}}
+        {{!-- /snippet:badge --}}
+        {{> ui/badge label="確認待ち" variant="warning"}}
+        {{> ui/badge label="エラー" variant="danger"}}
+    </div>
+{{/inline}}
+
+<div class="l-ui-catalog__items" data-ui-catalog>
+    {{#each items}}
+    {{> catalog/item item=this context=../context}}
+    {{/each}}
+</div>

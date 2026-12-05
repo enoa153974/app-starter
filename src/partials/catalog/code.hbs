@@ -1,0 +1,8 @@
+<details class="l-ui-catalog__code" data-catalog-code>
+    <summary>{{label}}</summary>
+    <pre tabindex="0"><code {{#if capture}}data-catalog-capture{{/if}}>{{#if token}}var({{token}}){{else}}{{code}}{{/if}}</code></pre>
+    <div class="l-cluster l-cluster--sm">
+        <span data-catalog-copy>{{> ui/button label="コピー" variant="outline" size="small"}}</span>
+        <span data-catalog-copy-status role="status"></span>
+    </div>
+</details>

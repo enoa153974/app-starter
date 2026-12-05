@@ -1,0 +1,17 @@
+<nav class="c-sidebar__nav l-ui-catalog__nav" aria-label="カタログナビゲーション">
+    {{#each @root.catalogCategories}}
+    <div class="l-ui-catalog__nav-group" data-catalog-nav-group role="group" aria-labelledby="catalog-nav-{{id}}">
+        <p class="l-ui-catalog__nav-heading" id="catalog-nav-{{id}}">{{label}}</p>
+        <ul class="c-sidebar__list">
+            {{#each items}}
+            <li data-catalog-nav-item>
+                <a class="c-sidebar__link" href="#{{id}}" title="{{label}}" data-catalog-link="{{id}}" data-app-drawer-link>
+                    <span class="l-ui-catalog__nav-mark" aria-hidden="true">{{mark}}</span>
+                    <span class="c-sidebar__label">{{label}}</span>
+                </a>
+            </li>
+            {{/each}}
+        </ul>
+    </div>
+    {{/each}}
+</nav>

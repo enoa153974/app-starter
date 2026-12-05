@@ -1,0 +1,70 @@
+{{#*inline "colors-demo"}}
+{{> catalog/tokens tokens=catalogTokens.color}}
+{{/inline}}
+
+{{#*inline "typography-demo"}}
+{{> catalog/tokens tokens=catalogTokens.type}}
+{{/inline}}
+
+{{#*inline "spacing-demo"}}
+{{> catalog/tokens tokens=catalogTokens.space}}
+{{/inline}}
+
+{{#*inline "radii-demo"}}
+{{> catalog/tokens tokens=catalogTokens.radius}}
+{{/inline}}
+
+{{#*inline "control-size-demo"}}
+{{> catalog/tokens tokens=catalogTokens.size}}
+{{/inline}}
+
+{{#*inline "breakpoints-demo"}}
+<dl class="l-ui-catalog__tokens" data-catalog-breakpoints></dl>
+{{/inline}}
+
+{{#*inline "grid-demo"}}
+<div class="grid grid--2 grid--gap-s">
+    <p class="l-ui-catalog__tile">左列</p>
+    <p class="l-ui-catalog__tile">右列</p>
+</div>
+{{/inline}}
+
+{{#*inline "stack-demo"}}
+<div class="l-stack l-stack--sm">
+    <p class="l-ui-catalog__tile">見出し</p>
+    <p class="l-ui-catalog__tile">続く内容</p>
+</div>
+{{/inline}}
+
+{{#*inline "cluster-demo"}}
+<div class="l-cluster l-cluster--sm">
+    <p class="l-ui-catalog__tile">項目1</p>
+    <p class="l-ui-catalog__tile">項目2</p>
+    <p class="l-ui-catalog__tile">項目3</p>
+</div>
+{{/inline}}
+
+{{#*inline "center-demo"}}
+<div class="l-center">
+    <p class="l-center__content l-ui-catalog__tile">中央の内容</p>
+</div>
+{{/inline}}
+
+{{#*inline "switcher-demo"}}
+<div class="l-switcher">
+    <p class="l-ui-catalog__tile">左の内容</p>
+    <p class="l-ui-catalog__tile">右の内容</p>
+</div>
+{{/inline}}
+
+{{#*inline "container-demo"}}
+<div class="l-container">
+    <p class="l-ui-catalog__tile">コンテナの内容</p>
+</div>
+{{/inline}}
+
+<div class="l-ui-catalog__items">
+    {{#each items}}
+    {{> catalog/item item=this context=../context}}
+    {{/each}}
+</div>

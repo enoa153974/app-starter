@@ -78,12 +78,17 @@ function recordsView(id, caption, sample, actionHref) {
     };
 }
 
-function pageContext(pagePath) {
+async function pageContext(pagePath) {
     const page = pagePath.endsWith('/') ? `${pagePath}index.html` : pagePath;
     const current = page.replace(/^\//, '');
     const directory = posix.dirname(current);
 
+    const catalog = current === 'ui-catalog/index.html'
+        ? (await import('./src/ui-catalog/catalog-data.js')).catalogContext(new URL('./src/', import.meta.url))
+        : {};
+
     return {
+        ...catalog,
         app,
         listView: current === 'records/index.html'
             ? recordsView('records-list', 'データ一覧', 'live', './edit/') : undefined,
