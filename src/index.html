@@ -5,23 +5,28 @@
 </head>
 <body>
     {{#> layout/app-shell shellId="app" app=app navigation=navigation title="ダッシュボード" pageActionsPartial="pages/dashboard-actions"}}
-    <div class="l-dashboard__metrics">
-        {{> ui/kpi-card label="登録データ" value="128" unit="件" icon="list" iconPrefix=shellId}}
-        {{> ui/kpi-card label="対応中" value="12" unit="件"}}
-        {{> ui/kpi-card label="エラー" value=0 description="静的なサンプル値"}}
+    <div data-record-dashboard>
+        <div data-dashboard-loading role="status">{{> ui/state variant="loading" title="集計を取得しています。"}}</div>
+        <div data-dashboard-error role="status" hidden>{{> ui/state variant="error" title="集計を取得できませんでした。"}}</div>
+        <div data-dashboard-metrics hidden>
+            <div class="l-dashboard__metrics">
+                {{> ui/kpi-card label="登録データ" dynamic=true unit="件" icon="list" iconPrefix=shellId}}
+                {{> ui/kpi-card label="確認待ち" dynamic=true unit="件"}}
+                {{> ui/kpi-card label="完了" dynamic=true unit="件"}}
+            </div>
+        </div>
     </div>
     {{#*inline "dashboard-status-header"}}
     <h2 class="c-card__title">データの状態</h2>
     {{/inline}}
     {{#> ui/card headerPartial="dashboard-status-header"}}
     <ul class="l-dashboard__statuses">
-        <li>{{> ui/badge label="未着手" variant="neutral"}}</li>
-        <li>{{> ui/badge label="対応中" variant="primary"}}</li>
         <li>{{> ui/badge label="確認待ち" variant="warning"}}</li>
         <li>{{> ui/badge label="完了" variant="success"}}</li>
     </ul>
     {{/ui/card}}
     {{/layout/app-shell}}
     <script type="module" src="/main.js"></script>
+    <script type="module" src="/assets/js/pages/dashboard.js"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
             {{label}}
         </dt>
         <dd class="c-kpi-card__metric">
-            <span class="c-kpi-card__value">{{value}}</span>
+            <span class="c-kpi-card__value"{{#if dynamic}} data-kpi-value{{/if}}>{{value}}</span>
             {{#if unit}}<span class="c-kpi-card__unit">{{unit}}</span>{{/if}}
         </dd>
         {{#if description}}<dd class="c-kpi-card__description">{{description}}</dd>{{/if}}

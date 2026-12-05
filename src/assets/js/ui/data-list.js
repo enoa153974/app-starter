@@ -37,7 +37,11 @@ function renderRows(body, rowTemplate, rows, emptyTemplate) {
                 const tone = badgeTones.includes(cell.tone) ? cell.tone : 'neutral';
                 badge.className = `c-badge c-badge--${tone}`;
                 badge.textContent = cell.text;
-            } else if (!cell.action) {
+            } else if (cell.action) {
+                if (typeof cell.href === 'string' && cell.href.startsWith('./') && !/[\\\p{Cc}]/u.test(cell.href)) {
+                    element.querySelector('a')?.setAttribute('href', cell.href);
+                }
+            } else {
                 let content = element.firstElementChild;
                 if (cell.date && !cell.dateValue) {
                     content = document.createElement('span');
@@ -88,7 +92,7 @@ function renderPagination(nav, page, pages) {
     }
 }
 
-export function initDataList(root, { state: initialState, clearState, readFilters, getResult }) {
+export function initDataList(root, { state: initialState, clearState, readFilters, getResult, loadInitially = false, onError }) {
     if (!root || initialized.has(root)) return;
     const fields = root.querySelector('[data-list-fields]');
     const form = fields?.form;
@@ -99,6 +103,8 @@ export function initDataList(root, { state: initialState, clearState, readFilter
     const noResultsTemplate = root.querySelector('[data-list-no-results-template]');
     const pagination = root.querySelector('[data-list-pagination]');
     const summary = root.querySelector('[data-list-summary]');
+    const loading = root.querySelector('[data-list-loading]');
+    const error = root.querySelector('[data-list-error]');
     if (!form || !size || !body || !rowTemplate || !emptyTemplate || !noResultsTemplate || !pagination || !summary) return;
     initialized.add(root);
 
@@ -107,9 +113,18 @@ export function initDataList(root, { state: initialState, clearState, readFilter
     let composing = false;
     let compositionTimer;
     let imeEnter = false;
+    let request = 0;
 
-    function render() {
-        const result = getResult(state);
+    function setControls(enabled) {
+        fields.disabled = !enabled;
+        size.disabled = !enabled;
+        for (const button of sortButtons) button.disabled = !enabled;
+        if (!enabled) {
+            for (const button of pagination.querySelectorAll('button')) button.disabled = true;
+        }
+    }
+
+    function renderResult(result) {
         state.page = result.page;
         renderRows(body, rowTemplate, result.rows, result.total ? noResultsTemplate : emptyTemplate);
         summary.textContent = listSummary(result);
@@ -123,6 +138,39 @@ export function initDataList(root, { state: initialState, clearState, readFilter
                 : '↕';
         }
         renderPagination(pagination, result.page, result.pages);
+    }
+
+    function render(clear = false) {
+        const current = ++request;
+        if (clear) {
+            setControls(false);
+            body.replaceChildren();
+            summary.textContent = '';
+        }
+        if (loading) loading.hidden = false;
+        if (error) error.hidden = true;
+        function success(result) {
+            if (current !== request) return;
+            setControls(true);
+            renderResult(result);
+            if (loading) loading.hidden = true;
+        }
+        function failure(cause) {
+            if (current !== request) return;
+            setControls(false);
+            body.replaceChildren();
+            summary.textContent = '';
+            if (loading) loading.hidden = true;
+            if (error) error.hidden = false;
+            onError?.(cause);
+        }
+        try {
+            const result = getResult({ ...state });
+            if (typeof result?.then === 'function') return Promise.resolve(result).then(success).catch(failure);
+            success(result);
+        } catch (cause) {
+            failure(cause);
+        }
     }
 
     form.addEventListener('compositionstart', () => {
@@ -176,6 +224,7 @@ export function initDataList(root, { state: initialState, clearState, readFilter
             render();
         }
     });
-    fields.disabled = false;
-    size.disabled = false;
+    if (loadInitially) void render(true);
+    else setControls(true);
+    return render;
 }

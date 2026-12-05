@@ -56,16 +56,22 @@ if (app.logo !== null && (
 }
 
 function recordsView(id, caption, sample, actionHref) {
+    const listFields = {
+        id, caption, sample, actionHref, columns, statuses, pageSizes,
+        keywordId: `${id}-keyword`, statusId: `${id}-status`, sizeId: `${id}-size`, pageSize: defaultState.pageSize,
+        rowTemplate: columns.map((column) => ({ ...column, dateValue: column.date ? '2000-01-01' : undefined })),
+        previousDisabled: true,
+    };
+    if (sample === 'live') return { ...listFields, pending: true, nextDisabled: true, actionLabel: '編集する' };
     const { records, state } = sampleList(recordsSample, sample);
     const result = listRecords(records, state);
     return {
-        id, caption, sample, actionHref, keyword: state.keyword, columns, statuses, pageSizes,
-        keywordId: `${id}-keyword`, statusId: `${id}-status`, sizeId: `${id}-size`, pageSize: defaultState.pageSize,
+        ...listFields,
+        actionLabel: '詳細／編集の入口',
+        keyword: state.keyword,
         rows: result.rows,
-        rowTemplate: columns.map((column) => ({ ...column, dateValue: column.date ? '2000-01-01' : undefined })),
         summary: listSummary(result),
         items: paginationItems(result.page, result.pages),
-        previousDisabled: true,
         nextDisabled: result.pages <= 1,
         emptyMessage: result.total ? '検索条件に一致するデータがありません。' : 'データがありません。',
         emptyVariant: result.total ? 'no-results' : 'empty',
@@ -80,7 +86,7 @@ function pageContext(pagePath) {
     return {
         app,
         listView: current === 'records/index.html'
-            ? recordsView('records-list', 'データ一覧のサンプル', 'full', './edit/') : undefined,
+            ? recordsView('records-list', 'データ一覧', 'live', './edit/') : undefined,
         ...(current === 'ui-catalog/index.html' && {
             basicList: {
                 id: 'catalog-basic-list',

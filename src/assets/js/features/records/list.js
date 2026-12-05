@@ -10,6 +10,14 @@ export const categoryLabels = { general: '一般', other: 'その他' };
 export const pageSizes = [5, 10, 20].map((value) => ({ value, label: String(value) }));
 export const defaultState = { keyword: '', status: '', sortKey: '', direction: 'ascending', page: 1, pageSize: pageSizes[0].value };
 
+export function recordCounts(records) {
+    return {
+        total: records.length,
+        pending: records.filter(({ status }) => status === 'pending').length,
+        complete: records.filter(({ status }) => status === 'complete').length,
+    };
+}
+
 export function sampleList(records, sample) {
     return {
         records: sample === 'empty' ? [] : sample === 'single' ? records.slice(0, 1) : records,

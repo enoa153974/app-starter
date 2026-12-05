@@ -6,7 +6,7 @@
                 {{#each columns}}
                 <th scope="col"{{#if numeric}} class="c-table__number"{{/if}}{{#if direction}} aria-sort="{{direction}}"{{/if}}>
                     {{#if sortType}}
-                    <button class="c-table__sort" type="button" data-list-sort="{{key}}">
+                    <button class="c-table__sort" type="button" data-list-sort="{{key}}"{{#if ../pending}} disabled{{/if}}>
                         {{label}} <span data-list-sort-indicator aria-hidden="true">↕</span>
                     </button>
                     {{else}}{{label}}{{/if}}
@@ -18,7 +18,7 @@
             {{#each rows}}
             {{> components/list/table-row cells=cells actionHref=../actionHref actionLabel=../actionLabel actionPartial=../actionPartial}}
             {{else}}
-            {{> components/list/empty-row columnCount=columns.length title=emptyMessage variant=emptyVariant}}
+            {{#unless pending}}{{> components/list/empty-row columnCount=columns.length title=emptyMessage variant=emptyVariant}}{{/unless}}
             {{/each}}
         </tbody>
     </table>

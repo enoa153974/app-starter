@@ -1,4 +1,8 @@
 <div class="c-data-list l-stack l-stack--sm" data-record-list="{{sample}}">
+    {{#if pending}}
+    <div data-list-loading role="status">{{> ui/state variant="loading" title="一覧を取得しています。"}}</div>
+    <div data-list-error role="status" hidden>{{> ui/state variant="error" title="一覧を取得できませんでした。"}}</div>
+    {{/if}}
     {{#> components/list/filters}}
         {{#> components/form/form-group id=keywordId label="キーワード"}}
             {{> components/form/input id=keywordId name="keyword" value=keyword placeholder="名称で検索"}}
@@ -15,6 +19,6 @@
             {{/components/form/form-group}}
         </div>
     </div>
-    {{> components/list/table id=id caption=caption columns=columns rows=rows rowTemplate=rowTemplate emptyMessage=emptyMessage emptyVariant=emptyVariant actionHref=actionHref actionLabel="編集見本を開く"}}
+    {{> components/list/table id=id caption=caption columns=columns rows=rows rowTemplate=rowTemplate emptyMessage=emptyMessage emptyVariant=emptyVariant actionHref=actionHref actionLabel=actionLabel pending=pending}}
     {{> ui/pagination items=items previousDisabled=previousDisabled nextDisabled=nextDisabled}}
 </div>
