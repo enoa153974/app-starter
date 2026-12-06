@@ -1,4 +1,4 @@
-import sampleRecords from '../../../data/records-sample.json';
+import sampleRecords from '../../../data/records-sample.json' with { type: 'json' };
 import { defaultState, listRecords, sampleList } from '../features/records/list.js';
 import { initDataList } from '../ui/data-list.js';
 

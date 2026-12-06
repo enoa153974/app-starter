@@ -14,7 +14,6 @@
  * ---------------------------- */
 @use 'layout/main';
 @use 'layout/app-shell';
-@use "layout/layout-section";
 @use "layout/container";
 @use "layout/stack";
 @use "layout/cluster";
@@ -28,13 +27,8 @@
 @use 'components/common/sidebar';
 @use 'components/common/page-header';
 @use 'components/common/image-wrapper';
-@use 'components/common/section-title';
 @use 'components/common/grid';
 
-/* -------------------------------
- *  file import (components/section)
- * ---------------------------- */
-@use 'components/sections/section-block';
 /* -------------------------------
  *  file import (components/ui)
  * ---------------------------- */

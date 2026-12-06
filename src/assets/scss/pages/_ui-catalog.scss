@@ -9,6 +9,7 @@
     }
 
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     min-inline-size: 0;
     gap: var(--space-s);
 
@@ -27,8 +28,10 @@
 
     &__category,
     &__items,
-    &__item {
+    &__item,
+    &__demo {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         min-inline-size: 0;
         gap: var(--space-xs);
     }
@@ -56,9 +59,6 @@
     }
 
     &__demo {
-        display: grid;
-        min-inline-size: 0;
-        gap: var(--space-xs);
         padding-block: var(--space-2xs);
     }
 
@@ -110,7 +110,9 @@
     }
 
     &__narrow {
-        inline-size: min(100%, 24rem);
+        inline-size: 100%;
+        min-inline-size: 0;
+        max-inline-size: 24rem;
     }
 
     &__examples {

@@ -8,6 +8,7 @@
 
 .c-table {
     inline-size: 100%;
+    min-inline-size: var(--table-min-inline-size, min-content);
     background: var(--color-surface);
     color: var(--text-color);
 
@@ -28,6 +29,14 @@
 
     th {
         background: var(--bg-color);
+        white-space: nowrap;
+    }
+
+    &__cell--wide {
+        min-inline-size: var(--table-column-min-inline-size, 10em);
+    }
+
+    &__cell--nowrap {
         white-space: nowrap;
     }
 

@@ -1,6 +1,6 @@
 <tr>
     {{#each cells}}
-    <td{{#if numeric}} class="c-table__number"{{/if}}>
+    <td class="c-table__cell{{#if numeric}} c-table__number{{/if}}{{#if wide}} c-table__cell--wide{{/if}}{{#if nowrap}} c-table__cell--nowrap{{/if}}">
         {{#if action}}
         {{#if ../actionPartial}}
         {{> (lookup .. "actionPartial")}}

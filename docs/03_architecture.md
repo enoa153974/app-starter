@@ -68,13 +68,17 @@ app-starter/
 | 層 | 責務 |
 |---|---|
 | HTML／Handlebars | 画面枠、見出し、フォームの初期構造、UIの初期HTML。必要な引数をパーシャルに渡す |
-| `main.js` | 共通SCSSを読み込み、ページ識別属性から対応するページを起動する |
+| src/main.js | 共通SCSSの読み込みとApp Shellの初期化 |
 | `pages/` | ページの状態を保持し、URL、操作イベント、取得・保存結果を接続する |
 | `features/records/` | 一覧や編集のサンプルデータを扱い、検索条件やフォーム入力を画面の操作に結び付ける |
 | `ui/` | 受け取った状態をルート要素内に反映し、ユーザー操作を呼び出し元へ伝える |
 | `data/` | `listRecords(criteria)`、`getRecord(id)`、`saveRecord(id, values)` などの非同期操作を提供する |
 
 モックの更新は、一覧から編集して戻った後に確認できるよう、**架空データに限定してタブ内の `sessionStorage` に保存する**案を採用する。保存対象は確定したサンプルレコードとし、編集中の入力はページ内のメモリに保持する。実際の案件データの保存方法は接続先の要件で決める。
+
+### Ver.0.1のページ起動経路
+
+各HTMLは共通の src/main.js と画面固有のモジュールを読み込みます。ダッシュボードは pages/dashboard.js、一覧は records/records-entry.js を経由して pages/records.js、詳細／編集は pages/record-edit.js が担当します。開発用カタログは ui-catalog/catalog.js を読み込みます。画面別のデータフローは [画面接続ガイド](11_page_integration.md) を参照してください。
 
 ### 画面状態の置き場所
 

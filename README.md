@@ -1,56 +1,61 @@
 # App Starter
 
-Vite・Handlebars・SCSS・Vanilla JavaScriptで構成する汎用Webアプリ用スターターです。画面ごとにHTML入口を持ち、ページ内の操作と状態は各画面で扱います。
+Ver.0.1は管理画面や小規模な業務アプリの開発を始めるためのスターターです。Vite・Handlebars・SCSS・Vanilla JavaScriptによるMPA構成で、ダッシュボード、一覧、詳細／編集のサンプルと、開発用UIカタログを備えます。
 
-## 起動と検証
+## 起動
 
-`package.json` の `engines` に記載したNode.jsとnpmを使用します。
+`engines` の指定は Node.js `^22.13.0 || ^24.0.0`、npm `^10.9.2 || ^11.0.0` です。今回の確認環境は Windows、Node.js 22.14.0、npm 10.9.2 です。ほかの組み合わせの実行結果は [リリース前検証](docs/15_release_validation.md) を参照してください。
 
 ```sh
 npm ci
 npm run dev
+```
+
+Viteが表示するURLを開きます。標準の開発URLは `http://localhost:5173/` です。開発サーバーとプレビューは手元の確認用です。既知の依存関係の指摘と対応状況は [リリース前検証](docs/15_release_validation.md) を参照してください。
+
+```sh
 npm run lint
 npm run build
 npm run preview
 ```
 
-開発サーバーは通常 `http://localhost:5173/`、ビルドのプレビューは通常 `http://localhost:4173/` で開きます。`npm run build` の出力先は `dist/` です。
+通常のビルドは `dist/` に業務3画面を出力します。プレビューの標準ポートは4173です。ディレクトリの直リンクには `index.html` を返せる静的配信を使います。
 
-| URL | HTML入口 |
+| URL | 入口 |
 | --- | --- |
-| `/` | `src/index.html` |
-| `/records/` | `src/records/index.html` |
-| `/records/edit/` | `src/records/edit/index.html` |
+| `/` | ダッシュボード |
+| `/records/` | 一覧 |
+| `/records/edit/?id=sample-1` | 詳細／編集 |
+| `/ui-catalog/` | UIカタログ。開発サーバーのみ |
 
-ページを追加するときは `src/` 内にHTMLを置き、`vite.config.js` の `build.rollupOptions.input` に追加します。画面間のリンクは各HTMLからの相対パスを使います。共通の `head` パーシャルには `title` を明示して渡します。
+## 案件への導入
 
-## Foundation
+複製して開発を始める手順は [新規プロジェクト開始ガイド](docs/14_project_setup.md) を参照してください。
 
-案件ごとの色・余白・幅は `src/assets/scss/foundation/_setting.scss` で上書きします。既定値は `_variables.scss`、CSS変数の出力は `_variables-custom.scss` にあります。関数やmixinは `@use '@/assets/scss/foundation/import' as *;` で利用できます。
+- アプリ名・ロゴは `src/data/app.json`、ナビゲーションは `src/data/navigation.json` を設定します。ロゴの実ファイルは `src/public/` に置き、`logo: null` の場合は既定アイコンを表示します。
+- 色・文字・余白・寸法は `src/assets/scss/foundation/_setting.scss` で上書きします。[Foundationガイド](src/assets/scss/foundation/README.md)
+- UIは開発サーバーの `/ui-catalog/` で既存部品を探し、共通パーシャルと利用ガイドを参照します。Codexに新規画面を依頼する際も同じ資料を参照先にできます。
+- 初期レコードは `src/data/records-sample.json` の架空データです。ページからは `src/assets/js/data/records.js` の取得・部分更新APIを呼び出します。保存先を変更する際は [データアクセスガイド](docs/10_data_access.md) を参照してください。
 
-レイアウトには既存のコンテナ、stack、cluster、center、switcher、グリッドを利用できます。新しいクラスはBEMに沿って命名し、コンポーネントに `c-`、レイアウトに `l-`、ユーティリティに `u-` を使います。
+## ディレクトリ
 
-DOM取得は `qs(selector, root)`・`qsa(selector, root)` を使います。依存や機能を追加する際は [開発規約](AGENTS.md) と [技術設計](docs/03_architecture.md) を参照してください。
+| 場所 | 役割 |
+| --- | --- |
+| `src/index.html`、`src/records/` | MPAのHTML入口 |
+| `src/partials/`、`src/assets/scss/` | 共通UIの構造、Foundation、画面のスタイル |
+| `src/assets/js/{pages,features,data,ui}/` | 画面の接続、案件処理、保存先、共通UIの操作 |
+| `src/data/`、`src/public/` | 設定・架空データ、案件別の公開アセット |
+| `src/ui-catalog/` | 開発用カタログ |
+| `docs/`、`AGENTS.md` | 設計・利用ガイド、開発規約 |
 
-## 共通レイアウトの設定
+## ドキュメント
 
-- アプリ名とロゴは `src/data/app.json` で設定します。`name` はサイドバーとブラウザータブに表示されます。`logo: null` では共通のラインアイコンを使います。ロゴを指定する場合は、たとえば `src/public/images/app-logo.svg` にファイルを置き、`"logo": "/images/app-logo.svg"` と設定します。
-- ナビの表示名・順序・リンク先は `src/data/navigation.json` で調整します。`path` は `src/` から見たHTML入口で、たとえば `records/index.html` と指定します。`icon` は `src/partials/ui/app-icons.hbs` のアイコン名です。
-- 配色・余白・文字・サイズの一覧と変更例は [Foundation設計ガイド](src/assets/scss/foundation/README.md) を参照してください。
-- ページは `layout/app-shell` に `shellId`、`app`、`navigation`、`title` を渡し、本文をパーシャルブロックで指定します。説明が必要なページは `description` を渡します。共通ヘッダーとページヘッダーの操作は `headerActionsPartial` または `pageActionsPartial` に、登録済みのパーシャル名を指定します。ページ単位で最大幅が必要なら本文の親要素に設定します。
+- [新規プロジェクト開始](docs/14_project_setup.md)・[開発規約](AGENTS.md)・[技術設計](docs/03_architecture.md)
+- [基本UI](docs/06_basic_ui.md)・[フォーム](docs/07_form_ui.md)・[一覧UI](docs/08_list_ui.md)・[操作補助とフィードバック](docs/09_feedback_ui.md)・[UIカタログ](docs/13_ui_catalog.md)
+- [データアクセス](docs/10_data_access.md)・[画面接続](docs/11_page_integration.md)・[状態管理と操作保護](docs/12_state_management.md)
+- [リリース前検証](docs/15_release_validation.md)
+- 当時の記録：[移植前分析](docs/01_analysis.md)・[当初要件](docs/02_requirements.md)・[初期UI設計](docs/04_components.md)・[当初の開発計画](docs/05_tasks.md)
 
-ボタン・カード・KPIカード・バッジは開発サーバーの `/ui-catalog/` で確認できます。通常ビルドの入口は業務画面3つです。引数と使用例は [基本UIの使い方](docs/06_basic_ui.md) を参照してください。
+## Ver.0.1の制約
 
-正式UIカタログは `npm run dev` で起動し、`http://localhost:5173/ui-catalog/` を開きます。デザイントークン、操作見本、組み込みコードを参照できます。新規画面を実装するときは、Codexへの依頼時も含め、カタログから既存の共通部品を探してください。掲載・更新手順は [UIカタログ利用ガイド](docs/13_ui_catalog.md) を参照してください。通常の本番成果物には含まれません。
-
-入力欄と選択UIは開発サーバーの `/ui-catalog/` と詳細／編集画面で確認できます。属性、レイアウト、検証の使用例は [フォームUIの使い方](docs/07_form_ui.md) を参照してください。
-
-テーブル、検索、ソート、ページ移動はデータ一覧と開発用カタログで確認できます。引数と事例は [一覧UIの使い方](docs/08_list_ui.md) を参照してください。
-
-ダイアログ、タブ、アコーディオン、通知、ステップ、状態表示は開発用カタログで確認できます。引数・初期化方法・操作例は [操作補助とフィードバックUIの使い方](docs/09_feedback_ui.md) を参照してください。
-
-架空レコードの取得・更新と開発用ストレージの仕様は [レコードのデータアクセス](docs/10_data_access.md) を参照してください。
-
-ダッシュボード・一覧・詳細／編集の起動と画面間のデータ連携は [業務画面とレコードAPIの接続](docs/11_page_integration.md) を参照してください。
-
-未保存の編集保護、再試行、競合時の復帰は [画面の状態管理と操作保護](docs/12_state_management.md) を参照してください。
+架空データの更新は `sessionStorage` の同一タブ内に限ります。複数タブ同期、原子的な編集競合制御、未保存値の永続化・自動保存、新規登録・削除、一覧条件のURL復元、認証・権限管理、外部API・GAS接続は対象外です。実業務に使う場合は、案件のデータ保護・運用要件に沿った設計と検証が必要です。

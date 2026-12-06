@@ -1,5 +1,7 @@
 # 汎用Webアプリ用スターターの要件定義
 
+この資料は当初の要件とリリース範囲の記録です。実装済みの仕様と制約は [README](../README.md) と [リリース前検証](15_release_validation.md) を参照してください。
+
 ## 目的と開発範囲
 
 業務支援ツール、管理画面、ダッシュボードの制作に使える、独立した `app-starter` を作る。Vite・Handlebars・SCSS・Vanilla JavaScriptを採用し、既存テンプレートのFoundation、BEM、パーシャル、DOMヘルパー、Lintの設計を継承する。

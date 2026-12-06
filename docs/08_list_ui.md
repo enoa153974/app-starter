@@ -1,5 +1,22 @@
 # 一覧UIの使い方
 
+## 表と列の幅を調整する
+
+表は利用可能な幅に広がり、狭い画面では列の最小幅と折り返さない内容が収まる幅を確保します。収まらない部分は名前付きの `.c-table-scroll` 内を横スクロールします。ラッパーはキーボードでフォーカスできます。
+
+- 表全体の最小幅を揃えたいときは、呼び出し元の要素で `--table-min-inline-size` に必要な長さを指定します。既定は `min-content` です。列数が少ない表には既定値から調整してください。
+- 列の `wide: true` は共通の `c-table__cell--wide` を出力します。既定で `10em` の最小幅を確保し、同じ表の広幅列の値は `--table-column-min-inline-size` で調整できます。名称など、折り返しながら読む列に使います。
+- 列の `nowrap: true` は `c-table__cell--nowrap` を出力します。短いステータス、日付、件数、操作ラベルなどに使います。長い文章や連続文字列には付けず、既定の折り返しを使ってください。
+- 共通パーシャルに渡す `columns` の指定は、行の `cells` と動的描画用の `rowTemplate` にも同じ順序で渡します。一覧の実装では列定義を展開して共有しています。
+
+```hbs
+<div style="--table-min-inline-size: 28rem; --table-column-min-inline-size: 12em;">
+    {{> components/list/table id="inventory" caption="在庫一覧" columns=columns rows=rows}}
+</div>
+```
+
+たとえば `columns` に `{ key: 'item', label: '品目', wide: true }` と `{ key: 'quantity', label: '在庫数', numeric: true, nowrap: true }` を渡します。幅の値は案件側のスタイルで管理し、外部入力をインラインスタイルに展開しないでください。
+
 開発サーバーの `/records/` に業務画面の見本、`/ui-catalog/` に基本テーブルと複数の独立した一覧があります。通常ビルドの入口は業務画面3つです。
 
 ## ファイルと引数

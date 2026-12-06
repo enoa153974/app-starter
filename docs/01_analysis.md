@@ -1,5 +1,7 @@
 # 既存Web制作テンプレートの分析
 
+この資料は移植前のWeb制作テンプレートの調査記録です。現行の構成と起動方法は [技術設計](03_architecture.md) と [README](../README.md) を参照してください。
+
 ## 対象と調査方法
 
 対象は既存の `site/`。Vite・Handlebars・SCSS・Vanilla JavaScriptで構成された、LP・コーポレートサイト向けの制作テンプレートである。以下はソースと設定、READMEの静的レビューに基づく。既存環境でのビルド・Lint・ブラウザー操作は未検証。

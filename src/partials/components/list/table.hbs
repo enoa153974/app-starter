@@ -4,7 +4,7 @@
         <thead>
             <tr>
                 {{#each columns}}
-                <th scope="col"{{#if numeric}} class="c-table__number"{{/if}}{{#if direction}} aria-sort="{{direction}}"{{/if}}>
+                <th scope="col" class="c-table__cell{{#if numeric}} c-table__number{{/if}}{{#if wide}} c-table__cell--wide{{/if}}{{#if nowrap}} c-table__cell--nowrap{{/if}}"{{#if direction}} aria-sort="{{direction}}"{{/if}}>
                     {{#if sortType}}
                     <button class="c-table__sort" type="button" data-list-sort="{{key}}"{{#if ../pending}} disabled{{/if}}>
                         {{label}} <span data-list-sort-indicator aria-hidden="true">↕</span>

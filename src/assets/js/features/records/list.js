@@ -26,12 +26,12 @@ export function sampleList(records, sample) {
 }
 
 export const columns = [
-    { key: 'name', label: '名称', sortType: 'text' },
-    { key: 'status', label: 'ステータス', badge: true },
-    { key: 'date', label: '日付', date: true, sortType: 'date' },
+    { key: 'name', label: '名称', sortType: 'text', wide: true },
+    { key: 'status', label: 'ステータス', badge: true, nowrap: true },
+    { key: 'date', label: '日付', date: true, sortType: 'date', nowrap: true },
     { key: 'category', label: '分類' },
-    { key: 'quantity', label: '件数', numeric: true, sortType: 'number' },
-    { key: 'action', label: '操作', action: true },
+    { key: 'quantity', label: '件数', numeric: true, sortType: 'number', nowrap: true },
+    { key: 'action', label: '操作', action: true, nowrap: true },
 ];
 
 export function queryRecords(records, state) {
