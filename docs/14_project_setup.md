@@ -6,12 +6,13 @@
 
 | 開始方法 | 手順 |
 | --- | --- |
-| GitHubテンプレート | テンプレート設定後に `Use this template` から、許可された組織・可視性で新規リポジトリを作成し、作成先をcloneします。スターターのテンプレート化はSTEP 07で予定しています。 |
-| ZIP | 対象版のZIPを新しいフォルダに展開します。そのフォルダのGitルートを確認してから `git init -b main` で新規履歴を始めます。 |
-| ローカル複製 | 対象版の追跡ファイルを新しいフォルダへコピーします。`.git`、`node_modules/`、`dist/`、実データ・秘密情報・環境固有ファイルは持ち込まず、複製先でGitを初期化します。 |
-| Git clone | 履歴を引き継ぎたいときに使います。clone直後の `origin` は元リポジトリです。新しい履歴が必要ならZIPまたは追跡ファイルだけのローカル複製を選びます。 |
+| GitHubテンプレート | テンプレート設定が有効で、リポジトリの閲覧権限と複製先の作成権限がある場合に利用できます。`Use this template` から許可された所有者・組織で非公開リポジトリを作ります。既定ブランチの最新状態を使う場合は `Include all branches` をオフにします。新しいリポジトリは独立した履歴を持ち、それをcloneすると `origin` は新しいリポジトリを指します。 |
+| GitHub Release ZIP | `v0.1.0` のReleaseが作成済みで閲覧権限がある場合に、`Source code (zip)` を取得します。タグに固定された内容を新しいフォルダに展開します。Git履歴や `origin` は含まれません。 |
+| ローカルコピー | 対象版の追跡ファイルだけを新しいフォルダへコピーします。`.git`、`node_modules/`、`dist/`、実データ・秘密情報・環境固有ファイルはコピー対象から外します。Git履歴や `origin` は引き継がれません。 |
 
-Git操作の前に `git rev-parse --show-toplevel`、`git status -sb`、`git remote -v` で作業場所と送信先を確認します。履歴を引き継いだcloneは、複製先でのみ `git remote set-url origin <案件のリモートURL>` を行い、`git remote -v` を再確認します。組織が許可した保存先を使い、業務ソース・データを許可なく個人のGitHubへ保存しないでください。
+ZIP・ローカルコピーでは、複製先が既存リポジトリの配下にないことを確認してから `git init -b main` で履歴を始めます。リモートが必要なときは、複製先で `git remote add origin <案件のリモートURL>` を実行します。履歴を引き継ぐためにスターターを直接cloneした場合は、複製先で `git remote set-url origin <案件のリモートURL>` を実行します。
+
+最初のpush前に `git rev-parse --show-toplevel`、`git status -sb`、`git remote -v` で、作業場所とpush先が新規案件のものか確認します。組織が許可した保存先を使い、業務ソース・データを許可なく個人のGitHubへ保存しないでください。
 
 ## 起動と案件設定
 
